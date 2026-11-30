@@ -1,0 +1,20 @@
+{
+  "exact_match": 0.16,
+  "per_attribute": {
+    "gender": 0.96,
+    "masterCategory": 0.92,
+    "subCategory": 0.86,
+    "articleType": 0.74,
+    "baseColour": 0.86,
+    "season": 0.32,
+    "usage": 0.72
+  },
+  "category_breakdown": {
+    "Accessories": 0.07142857142857142,
+    "Apparel": 0.22727272727272727,
+    "Footwear": 0.15384615384615385,
+    "Personal Care": 0.0
+  },
+  "total_samples": 50,
+  "timestamp": "2026-03-30T22:35:48.392606+00:00"
+}

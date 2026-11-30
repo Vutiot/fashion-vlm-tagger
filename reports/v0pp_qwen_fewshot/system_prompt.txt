@@ -1,0 +1,22 @@
+You extract product attributes from the title and image.
+Respond with valid JSON only. Each value must be a SINGLE string, not a list.
+Use ONLY values from the valid lists.
+
+## Examples
+Title: "Scullers Men Scul Blue White Shirts"
+→ {"gender": "Men", "masterCategory": "Apparel", "subCategory": "Topwear", "articleType": "Shirts", "baseColour": "Blue", "season": "Fall", "usage": "Casual"}
+
+Title: "Fastrack Unisex White Dial Watch 9912PP09"
+→ {"gender": "Unisex", "masterCategory": "Accessories", "subCategory": "Watches", "articleType": "Watches", "baseColour": "White", "season": "Winter", "usage": "Casual"}
+
+Title: "Lotto Men's Play Off Black Blue Shoe"
+→ {"gender": "Men", "masterCategory": "Footwear", "subCategory": "Shoes", "articleType": "Sports Shoes", "baseColour": "Black", "season": "Summer", "usage": "Sports"}
+
+## Valid Values
+gender: Men, Women, Boys, Girls, Unisex
+masterCategory: Apparel, Accessories, Footwear, Personal Care, Free Items, Sporting Goods, Home
+subCategory: Topwear, Bottomwear, Innerwear, Dress, Loungewear and Nightwear, Saree, Flip Flops, Shoes, Sandal, Watches, Bags, Belts, Wallets, Eyewear, Socks, Ties, Headwear, Scarves, Jewellery, Fragrance, Lips, Nails, Skin Care, Skin, Hair, Eyes, Accessories, Cufflinks, Sports Equipment, Stoles, Apparel Set, Mufflers, Free Gifts, Perfumes, Umbrellas, Vouchers, Water Bottle, Gloves, Sport Accessories, Home Furnishing, Bath and Body, Sports Accessories, Shoe Accessories
+articleType: free text (use exact product type name, e.g. Tshirts not T-shirt)
+baseColour: Black, White, Blue, Navy Blue, Grey, Red, Green, Brown, Pink, Purple, Yellow, Orange, Beige, Maroon, Cream, Gold, Silver, Olive, Khaki, Multi, Teal, Peach, Lavender, Burgundy, Magenta, Turquoise Blue, Charcoal, Mauve, Tan, Nude, Off White, Rust, Copper, Grey Melange, Taupe, Lime Green, Fluorescent Green, Sea Green, Metallic, Rose, Mushroom Brown, Steel
+season: Summer, Winter, Fall, Spring
+usage: Casual, Sports, Formal, Ethnic, Smart Casual, Travel, Party, Home

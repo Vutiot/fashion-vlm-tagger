@@ -1,0 +1,3946 @@
+{
+  "title_structure": {
+    "avg_words": 6.0,
+    "min_words": 1,
+    "max_words": 14,
+    "word_count_distribution": {
+      "1": 6,
+      "2": 5,
+      "3": 248,
+      "4": 3060,
+      "5": 7231,
+      "6": 7339,
+      "7": 4455,
+      "8": 2364,
+      "9": 825,
+      "10": 275,
+      "11": 81,
+      "12": 24,
+      "13": 4,
+      "14": 1
+    },
+    "total_records": 25918
+  },
+  "hierarchy": {
+    "Accessories": {
+      "Watches": {
+        "Watches": 1373
+      },
+      "Belts": {
+        "Belts": 433,
+        "Tshirts": 1
+      },
+      "Bags": {
+        "Backpacks": 476,
+        "Handbags": 880,
+        "Clutches": 168,
+        "Mobile Pouch": 39,
+        "Duffel Bag": 65,
+        "Messenger Bag": 19,
+        "Laptop Bag": 56,
+        "Waist Pouch": 15,
+        "Tablet Sleeve": 3,
+        "Rucksacks": 10,
+        "Wallets": 2,
+        "Trolley Bag": 1
+      },
+      "Jewellery": {
+        "Necklace and Chains": 102,
+        "Earrings": 110,
+        "Bracelet": 18,
+        "Jewellery Set": 20,
+        "Pendant": 34,
+        "Bangle": 34,
+        "Ring": 14
+      },
+      "Wallets": {
+        "Wallets": 446
+      },
+      "Eyewear": {
+        "Sunglasses": 484
+      },
+      "Cufflinks": {
+        "Ties and Cufflinks": 2,
+        "Cufflinks": 32
+      },
+      "Accessories": {
+        "Accessory Gift Set": 38,
+        "Travel Accessory": 12,
+        "Key chain": 2,
+        "Water Bottle": 4,
+        "Hair Accessory": 1,
+        "Messenger Bag": 9
+      },
+      "Socks": {
+        "Socks": 382
+      },
+      "Scarves": {
+        "Scarves": 76
+      },
+      "Headwear": {
+        "Caps": 201,
+        "Hat": 3,
+        "Headband": 6
+      },
+      "Mufflers": {
+        "Mufflers": 23
+      },
+      "Ties": {
+        "Ties": 115
+      },
+      "Stoles": {
+        "Stoles": 45
+      },
+      "Perfumes": {
+        "Perfume and Body Mist": 1
+      },
+      "Umbrellas": {
+        "Umbrellas": 5
+      },
+      "Sports Accessories": {
+        "Wristbands": 3
+      },
+      "Shoe Accessories": {
+        "Shoe Accessories": 2,
+        "Shoe Laces": 1
+      },
+      "Gloves": {
+        "Gloves": 12
+      },
+      "Water Bottle": {
+        "Water Bottle": 5
+      }
+    },
+    "Apparel": {
+      "Topwear": {
+        "Shirts": 1761,
+        "Tshirts": 4672,
+        "Tops": 1052,
+        "Tunics": 155,
+        "Kurtas": 852,
+        "Jackets": 179,
+        "Waistcoat": 11,
+        "Dupatta": 64,
+        "Kurtis": 157,
+        "Sweaters": 198,
+        "Sweatshirts": 206,
+        "Rompers": 9,
+        "Suspenders": 19,
+        "Nehru Jackets": 4,
+        "Shrug": 5,
+        "Rain Jacket": 5,
+        "Lehenga Choli": 3,
+        "Blazers": 7,
+        "Dresses": 1,
+        "Belts": 1
+      },
+      "Bottomwear": {
+        "Leggings": 116,
+        "Skirts": 84,
+        "Salwar": 20,
+        "Trousers": 319,
+        "Shorts": 367,
+        "Capris": 113,
+        "Track Pants": 217,
+        "Stockings": 17,
+        "Patiala": 23,
+        "Jeans": 253,
+        "Tracksuits": 25,
+        "Churidar": 27,
+        "Swimwear": 10,
+        "Jeggings": 18,
+        "Tights": 6,
+        "Salwar and Dupatta": 6
+      },
+      "Innerwear": {
+        "Briefs": 542,
+        "Boxers": 35,
+        "Innerwear Vests": 154,
+        "Bra": 294,
+        "Camisoles": 25,
+        "Trunk": 93,
+        "Shapewear": 1
+      },
+      "Saree": {
+        "Sarees": 213
+      },
+      "Dress": {
+        "Dresses": 305,
+        "Jumpsuit": 14
+      },
+      "Apparel Set": {
+        "Kurta Sets": 80,
+        "Clothing Set": 8,
+        "Swimwear": 2
+      },
+      "Loungewear and Nightwear": {
+        "Nightdress": 81,
+        "Night suits": 71,
+        "Lounge Pants": 45,
+        "Lounge Shorts": 22,
+        "Bath Robe": 12,
+        "Shorts": 2,
+        "Baby Dolls": 7,
+        "Robe": 2,
+        "Lounge Tshirts": 2
+      },
+      "Socks": {
+        "Booties": 6
+      }
+    },
+    "Personal Care": {
+      "Fragrance": {
+        "Fragrance Gift Set": 50,
+        "Deodorant": 257,
+        "Perfume and Body Mist": 425
+      },
+      "Nails": {
+        "Nail Polish": 225
+      },
+      "Lips": {
+        "Lipstick": 205,
+        "Lip Liner": 35,
+        "Lip Gloss": 79,
+        "Lip Care": 7,
+        "Lip Plumper": 2
+      },
+      "Hair": {
+        "Hair Colour": 17
+      },
+      "Skin": {
+        "Face Moisturisers": 34,
+        "Mask and Peel": 8,
+        "Face Scrub and Exfoliator": 1,
+        "Body Lotion": 1,
+        "Face Serum and Gel": 1
+      },
+      "Eyes": {
+        "Eyeshadow": 3,
+        "Kajal and Eyeliner": 14,
+        "Mascara": 10
+      },
+      "Skin Care": {
+        "Face Wash and Cleanser": 11,
+        "Sunscreen": 13,
+        "Face Moisturisers": 6,
+        "Toner": 2,
+        "Mask and Peel": 1,
+        "Face Scrub and Exfoliator": 1,
+        "Eye Cream": 3,
+        "Mens Grooming Kit": 1
+      },
+      "Bath and Body": {
+        "Body Lotion": 1,
+        "Nail Essentials": 5,
+        "Body Wash and Scrub": 1
+      },
+      "Perfumes": {
+        "Perfume and Body Mist": 5
+      }
+    },
+    "Footwear": {
+      "Shoes": {
+        "Sports Shoes": 1546,
+        "Casual Shoes": 1799,
+        "Heels": 541,
+        "Flats": 289,
+        "Formal Shoes": 258,
+        "Sandals": 2
+      },
+      "Flip Flops": {
+        "Flip Flops": 625
+      },
+      "Sandal": {
+        "Sandals": 525,
+        "Sports Sandals": 50
+      }
+    },
+    "Free Items": {
+      "Free Gifts": {
+        "Free Gifts": 50,
+        "Scarves": 1,
+        "Ties": 4,
+        "Backpacks": 2,
+        "Wallets": 1,
+        "Laptop Bag": 1,
+        "Handbags": 2,
+        "Clutches": 1
+      },
+      "Vouchers": {
+        "Ipad": 1
+      }
+    },
+    "Sporting Goods": {
+      "Sports Equipment": {
+        "Basketballs": 9,
+        "Footballs": 6
+      }
+    }
+  },
+  "season_patterns": {
+    "season_by_articleType": {
+      "Tshirts": {
+        "dominant": "Summer",
+        "confidence": 0.62,
+        "total": 4672,
+        "distribution": {
+          "Summer": 2894,
+          "Fall": 1650,
+          "Winter": 77,
+          "Spring": 51
+        }
+      },
+      "Casual Shoes": {
+        "dominant": "Summer",
+        "confidence": 0.49,
+        "total": 1799,
+        "distribution": {
+          "Summer": 877,
+          "Fall": 577,
+          "Winter": 255,
+          "Spring": 90
+        }
+      },
+      "Shirts": {
+        "dominant": "Fall",
+        "confidence": 0.52,
+        "total": 1761,
+        "distribution": {
+          "Fall": 907,
+          "Summer": 781,
+          "Winter": 52,
+          "Spring": 21
+        }
+      },
+      "Sports Shoes": {
+        "dominant": "Summer",
+        "confidence": 0.59,
+        "total": 1533,
+        "distribution": {
+          "Summer": 903,
+          "Fall": 551,
+          "Spring": 69,
+          "Winter": 10
+        }
+      },
+      "Watches": {
+        "dominant": "Winter",
+        "confidence": 0.96,
+        "total": 1373,
+        "distribution": {
+          "Winter": 1317,
+          "Summer": 53,
+          "Fall": 3
+        }
+      },
+      "Tops": {
+        "dominant": "Summer",
+        "confidence": 0.68,
+        "total": 1052,
+        "distribution": {
+          "Summer": 720,
+          "Fall": 312,
+          "Winter": 19,
+          "Spring": 1
+        }
+      },
+      "Handbags": {
+        "dominant": "Summer",
+        "confidence": 0.49,
+        "total": 882,
+        "distribution": {
+          "Summer": 436,
+          "Winter": 353,
+          "Fall": 83,
+          "Spring": 10
+        }
+      },
+      "Kurtas": {
+        "dominant": "Summer",
+        "confidence": 0.58,
+        "total": 852,
+        "distribution": {
+          "Summer": 498,
+          "Fall": 353,
+          "Winter": 1
+        }
+      },
+      "Flip Flops": {
+        "dominant": "Summer",
+        "confidence": 0.55,
+        "total": 625,
+        "distribution": {
+          "Summer": 345,
+          "Fall": 194,
+          "Winter": 57,
+          "Spring": 29
+        }
+      },
+      "Briefs": {
+        "dominant": "Summer",
+        "confidence": 0.79,
+        "total": 542,
+        "distribution": {
+          "Summer": 427,
+          "Winter": 107,
+          "Fall": 8
+        }
+      },
+      "Heels": {
+        "dominant": "Winter",
+        "confidence": 0.66,
+        "total": 541,
+        "distribution": {
+          "Winter": 359,
+          "Summer": 115,
+          "Fall": 41,
+          "Spring": 26
+        }
+      },
+      "Sandals": {
+        "dominant": "Summer",
+        "confidence": 0.44,
+        "total": 527,
+        "distribution": {
+          "Summer": 230,
+          "Fall": 198,
+          "Winter": 63,
+          "Spring": 36
+        }
+      },
+      "Sunglasses": {
+        "dominant": "Winter",
+        "confidence": 0.96,
+        "total": 484,
+        "distribution": {
+          "Winter": 466,
+          "Summer": 16,
+          "Fall": 2
+        }
+      },
+      "Backpacks": {
+        "dominant": "Summer",
+        "confidence": 0.49,
+        "total": 478,
+        "distribution": {
+          "Summer": 234,
+          "Winter": 111,
+          "Fall": 108,
+          "Spring": 25
+        }
+      },
+      "Wallets": {
+        "dominant": "Summer",
+        "confidence": 0.46,
+        "total": 449,
+        "distribution": {
+          "Summer": 208,
+          "Winter": 189,
+          "Fall": 50,
+          "Spring": 2
+        }
+      },
+      "Belts": {
+        "dominant": "Summer",
+        "confidence": 0.62,
+        "total": 434,
+        "distribution": {
+          "Summer": 269,
+          "Winter": 94,
+          "Fall": 62,
+          "Spring": 9
+        }
+      },
+      "Perfume and Body Mist": {
+        "dominant": "Spring",
+        "confidence": 1.0,
+        "total": 431,
+        "distribution": {
+          "Spring": 431
+        }
+      },
+      "Socks": {
+        "dominant": "Summer",
+        "confidence": 0.75,
+        "total": 382,
+        "distribution": {
+          "Summer": 288,
+          "Fall": 85,
+          "Winter": 6,
+          "Spring": 3
+        }
+      },
+      "Shorts": {
+        "dominant": "Summer",
+        "confidence": 0.61,
+        "total": 369,
+        "distribution": {
+          "Summer": 224,
+          "Fall": 117,
+          "Winter": 21,
+          "Spring": 7
+        }
+      },
+      "Trousers": {
+        "dominant": "Summer",
+        "confidence": 0.52,
+        "total": 319,
+        "distribution": {
+          "Summer": 166,
+          "Fall": 138,
+          "Spring": 8,
+          "Winter": 7
+        }
+      },
+      "Dresses": {
+        "dominant": "Summer",
+        "confidence": 0.69,
+        "total": 306,
+        "distribution": {
+          "Summer": 211,
+          "Fall": 87,
+          "Winter": 7,
+          "Spring": 1
+        }
+      },
+      "Bra": {
+        "dominant": "Summer",
+        "confidence": 0.57,
+        "total": 294,
+        "distribution": {
+          "Summer": 168,
+          "Winter": 108,
+          "Fall": 15,
+          "Spring": 3
+        }
+      },
+      "Flats": {
+        "dominant": "Winter",
+        "confidence": 0.56,
+        "total": 289,
+        "distribution": {
+          "Winter": 162,
+          "Summer": 58,
+          "Fall": 57,
+          "Spring": 12
+        }
+      },
+      "Formal Shoes": {
+        "dominant": "Summer",
+        "confidence": 0.35,
+        "total": 258,
+        "distribution": {
+          "Summer": 91,
+          "Fall": 86,
+          "Winter": 72,
+          "Spring": 9
+        }
+      },
+      "Deodorant": {
+        "dominant": "Spring",
+        "confidence": 1.0,
+        "total": 257,
+        "distribution": {
+          "Spring": 256,
+          "Summer": 1
+        }
+      },
+      "Jeans": {
+        "dominant": "Summer",
+        "confidence": 0.53,
+        "total": 253,
+        "distribution": {
+          "Summer": 135,
+          "Fall": 97,
+          "Winter": 13,
+          "Spring": 8
+        }
+      },
+      "Nail Polish": {
+        "dominant": "Spring",
+        "confidence": 0.99,
+        "total": 225,
+        "distribution": {
+          "Spring": 223,
+          "Summer": 2
+        }
+      },
+      "Track Pants": {
+        "dominant": "Fall",
+        "confidence": 0.53,
+        "total": 217,
+        "distribution": {
+          "Fall": 116,
+          "Summer": 92,
+          "Spring": 5,
+          "Winter": 4
+        }
+      },
+      "Sarees": {
+        "dominant": "Fall",
+        "confidence": 0.6,
+        "total": 213,
+        "distribution": {
+          "Fall": 127,
+          "Summer": 84,
+          "Winter": 1,
+          "Spring": 1
+        }
+      },
+      "Sweatshirts": {
+        "dominant": "Fall",
+        "confidence": 0.89,
+        "total": 206,
+        "distribution": {
+          "Fall": 183,
+          "Summer": 19,
+          "Winter": 4
+        }
+      },
+      "Lipstick": {
+        "dominant": "Spring",
+        "confidence": 0.96,
+        "total": 205,
+        "distribution": {
+          "Spring": 196,
+          "Summer": 9
+        }
+      },
+      "Caps": {
+        "dominant": "Summer",
+        "confidence": 0.48,
+        "total": 201,
+        "distribution": {
+          "Summer": 97,
+          "Fall": 87,
+          "Winter": 11,
+          "Spring": 6
+        }
+      },
+      "Sweaters": {
+        "dominant": "Fall",
+        "confidence": 0.87,
+        "total": 198,
+        "distribution": {
+          "Fall": 172,
+          "Summer": 18,
+          "Winter": 6,
+          "Spring": 2
+        }
+      },
+      "Jackets": {
+        "dominant": "Fall",
+        "confidence": 0.58,
+        "total": 179,
+        "distribution": {
+          "Fall": 103,
+          "Summer": 71,
+          "Winter": 5
+        }
+      },
+      "Clutches": {
+        "dominant": "Summer",
+        "confidence": 0.63,
+        "total": 169,
+        "distribution": {
+          "Summer": 107,
+          "Winter": 46,
+          "Fall": 15,
+          "Spring": 1
+        }
+      },
+      "Kurtis": {
+        "dominant": "Summer",
+        "confidence": 0.58,
+        "total": 157,
+        "distribution": {
+          "Summer": 91,
+          "Fall": 65,
+          "Spring": 1
+        }
+      },
+      "Tunics": {
+        "dominant": "Summer",
+        "confidence": 0.73,
+        "total": 155,
+        "distribution": {
+          "Summer": 113,
+          "Fall": 42
+        }
+      },
+      "Innerwear Vests": {
+        "dominant": "Summer",
+        "confidence": 0.9,
+        "total": 154,
+        "distribution": {
+          "Summer": 138,
+          "Winter": 13,
+          "Fall": 3
+        }
+      },
+      "Ties": {
+        "dominant": "Summer",
+        "confidence": 0.78,
+        "total": 119,
+        "distribution": {
+          "Summer": 93,
+          "Fall": 26
+        }
+      },
+      "Leggings": {
+        "dominant": "Summer",
+        "confidence": 0.52,
+        "total": 116,
+        "distribution": {
+          "Summer": 60,
+          "Fall": 49,
+          "Winter": 7
+        }
+      },
+      "Capris": {
+        "dominant": "Summer",
+        "confidence": 0.74,
+        "total": 113,
+        "distribution": {
+          "Summer": 84,
+          "Fall": 27,
+          "Winter": 2
+        }
+      },
+      "Earrings": {
+        "dominant": "Summer",
+        "confidence": 0.41,
+        "total": 110,
+        "distribution": {
+          "Summer": 45,
+          "Fall": 39,
+          "Winter": 26
+        }
+      },
+      "Necklace and Chains": {
+        "dominant": "Fall",
+        "confidence": 0.54,
+        "total": 102,
+        "distribution": {
+          "Fall": 55,
+          "Winter": 30,
+          "Summer": 17
+        }
+      },
+      "Trunk": {
+        "dominant": "Summer",
+        "confidence": 0.84,
+        "total": 93,
+        "distribution": {
+          "Summer": 78,
+          "Winter": 15
+        }
+      },
+      "Skirts": {
+        "dominant": "Summer",
+        "confidence": 0.71,
+        "total": 84,
+        "distribution": {
+          "Summer": 60,
+          "Fall": 24
+        }
+      },
+      "Nightdress": {
+        "dominant": "Summer",
+        "confidence": 0.56,
+        "total": 81,
+        "distribution": {
+          "Summer": 45,
+          "Winter": 36
+        }
+      },
+      "Kurta Sets": {
+        "dominant": "Fall",
+        "confidence": 0.51,
+        "total": 80,
+        "distribution": {
+          "Fall": 41,
+          "Summer": 39
+        }
+      },
+      "Lip Gloss": {
+        "dominant": "Spring",
+        "confidence": 0.99,
+        "total": 79,
+        "distribution": {
+          "Spring": 78,
+          "Summer": 1
+        }
+      },
+      "Scarves": {
+        "dominant": "Summer",
+        "confidence": 0.6,
+        "total": 77,
+        "distribution": {
+          "Summer": 46,
+          "Fall": 20,
+          "Winter": 11
+        }
+      },
+      "Night suits": {
+        "dominant": "Summer",
+        "confidence": 0.93,
+        "total": 71,
+        "distribution": {
+          "Summer": 66,
+          "Winter": 5
+        }
+      },
+      "Duffel Bag": {
+        "dominant": "Summer",
+        "confidence": 0.48,
+        "total": 65,
+        "distribution": {
+          "Summer": 31,
+          "Winter": 22,
+          "Fall": 11,
+          "Spring": 1
+        }
+      },
+      "Dupatta": {
+        "dominant": "Summer",
+        "confidence": 0.81,
+        "total": 64,
+        "distribution": {
+          "Summer": 52,
+          "Fall": 11,
+          "Winter": 1
+        }
+      },
+      "Laptop Bag": {
+        "dominant": "Summer",
+        "confidence": 0.53,
+        "total": 57,
+        "distribution": {
+          "Summer": 30,
+          "Fall": 16,
+          "Winter": 11
+        }
+      },
+      "Fragrance Gift Set": {
+        "dominant": "Spring",
+        "confidence": 1.0,
+        "total": 50,
+        "distribution": {
+          "Spring": 50
+        }
+      },
+      "Free Gifts": {
+        "dominant": "Winter",
+        "confidence": 0.54,
+        "total": 50,
+        "distribution": {
+          "Winter": 27,
+          "Summer": 21,
+          "Spring": 2
+        }
+      },
+      "Sports Sandals": {
+        "dominant": "Summer",
+        "confidence": 0.44,
+        "total": 50,
+        "distribution": {
+          "Summer": 22,
+          "Fall": 17,
+          "Winter": 8,
+          "Spring": 3
+        }
+      },
+      "Lounge Pants": {
+        "dominant": "Summer",
+        "confidence": 0.73,
+        "total": 45,
+        "distribution": {
+          "Summer": 33,
+          "Winter": 7,
+          "Fall": 5
+        }
+      },
+      "Stoles": {
+        "dominant": "Summer",
+        "confidence": 0.84,
+        "total": 45,
+        "distribution": {
+          "Summer": 38,
+          "Spring": 5,
+          "Fall": 2
+        }
+      },
+      "Face Moisturisers": {
+        "dominant": "Spring",
+        "confidence": 1.0,
+        "total": 40,
+        "distribution": {
+          "Spring": 40
+        }
+      },
+      "Mobile Pouch": {
+        "dominant": "Summer",
+        "confidence": 0.56,
+        "total": 39,
+        "distribution": {
+          "Summer": 22,
+          "Winter": 12,
+          "Fall": 4,
+          "Spring": 1
+        }
+      },
+      "Accessory Gift Set": {
+        "dominant": "Fall",
+        "confidence": 0.45,
+        "total": 38,
+        "distribution": {
+          "Fall": 17,
+          "Winter": 11,
+          "Summer": 10
+        }
+      },
+      "Boxers": {
+        "dominant": "Summer",
+        "confidence": 0.97,
+        "total": 35,
+        "distribution": {
+          "Summer": 34,
+          "Winter": 1
+        }
+      },
+      "Lip Liner": {
+        "dominant": "Spring",
+        "confidence": 1.0,
+        "total": 35,
+        "distribution": {
+          "Spring": 35
+        }
+      },
+      "Pendant": {
+        "dominant": "Fall",
+        "confidence": 0.47,
+        "total": 34,
+        "distribution": {
+          "Fall": 16,
+          "Winter": 12,
+          "Summer": 6
+        }
+      },
+      "Bangle": {
+        "dominant": "Winter",
+        "confidence": 0.62,
+        "total": 34,
+        "distribution": {
+          "Winter": 21,
+          "Summer": 7,
+          "Fall": 5,
+          "Spring": 1
+        }
+      },
+      "Cufflinks": {
+        "dominant": "Summer",
+        "confidence": 0.88,
+        "total": 32,
+        "distribution": {
+          "Summer": 28,
+          "Fall": 4
+        }
+      },
+      "Messenger Bag": {
+        "dominant": "Summer",
+        "confidence": 0.46,
+        "total": 28,
+        "distribution": {
+          "Summer": 13,
+          "Winter": 9,
+          "Fall": 6
+        }
+      },
+      "Churidar": {
+        "dominant": "Summer",
+        "confidence": 0.85,
+        "total": 27,
+        "distribution": {
+          "Summer": 23,
+          "Fall": 4
+        }
+      },
+      "Camisoles": {
+        "dominant": "Winter",
+        "confidence": 0.6,
+        "total": 25,
+        "distribution": {
+          "Winter": 15,
+          "Summer": 9,
+          "Fall": 1
+        }
+      },
+      "Tracksuits": {
+        "dominant": "Fall",
+        "confidence": 0.68,
+        "total": 25,
+        "distribution": {
+          "Fall": 17,
+          "Summer": 8
+        }
+      },
+      "Patiala": {
+        "dominant": "Fall",
+        "confidence": 0.7,
+        "total": 23,
+        "distribution": {
+          "Fall": 16,
+          "Summer": 7
+        }
+      },
+      "Mufflers": {
+        "dominant": "Fall",
+        "confidence": 0.65,
+        "total": 23,
+        "distribution": {
+          "Fall": 15,
+          "Summer": 8
+        }
+      },
+      "Lounge Shorts": {
+        "dominant": "Summer",
+        "confidence": 0.55,
+        "total": 22,
+        "distribution": {
+          "Summer": 12,
+          "Winter": 10
+        }
+      },
+      "Salwar": {
+        "dominant": "Summer",
+        "confidence": 0.95,
+        "total": 20,
+        "distribution": {
+          "Summer": 19,
+          "Fall": 1
+        }
+      },
+      "Jewellery Set": {
+        "dominant": "Winter",
+        "confidence": 0.6,
+        "total": 20,
+        "distribution": {
+          "Winter": 12,
+          "Summer": 6,
+          "Fall": 2
+        }
+      }
+    },
+    "season_by_masterCategory": {
+      "Apparel": {
+        "dominant": "Summer",
+        "confidence": 0.58,
+        "total": 12997,
+        "distribution": {
+          "Summer": 7596,
+          "Fall": 4725,
+          "Winter": 566,
+          "Spring": 110
+        }
+      },
+      "Accessories": {
+        "dominant": "Winter",
+        "confidence": 0.49,
+        "total": 5783,
+        "distribution": {
+          "Winter": 2807,
+          "Summer": 2151,
+          "Fall": 759,
+          "Spring": 66
+        }
+      },
+      "Footwear": {
+        "dominant": "Summer",
+        "confidence": 0.47,
+        "total": 5622,
+        "distribution": {
+          "Summer": 2641,
+          "Fall": 1721,
+          "Winter": 986,
+          "Spring": 274
+        }
+      },
+      "Personal Care": {
+        "dominant": "Spring",
+        "confidence": 0.99,
+        "total": 1424,
+        "distribution": {
+          "Spring": 1410,
+          "Summer": 14
+        }
+      },
+      "Free Items": {
+        "dominant": "Summer",
+        "confidence": 0.54,
+        "total": 63,
+        "distribution": {
+          "Summer": 34,
+          "Winter": 27,
+          "Spring": 2
+        }
+      }
+    },
+    "season_by_usage": {
+      "Casual": {
+        "dominant": "Summer",
+        "confidence": 0.47,
+        "total": 20058,
+        "distribution": {
+          "Summer": 9439,
+          "Fall": 4774,
+          "Winter": 4106,
+          "Spring": 1739
+        }
+      },
+      "Sports": {
+        "dominant": "Summer",
+        "confidence": 0.52,
+        "total": 2999,
+        "distribution": {
+          "Summer": 1569,
+          "Fall": 1252,
+          "Winter": 91,
+          "Spring": 87
+        }
+      },
+      "Ethnic": {
+        "dominant": "Summer",
+        "confidence": 0.57,
+        "total": 1664,
+        "distribution": {
+          "Summer": 955,
+          "Fall": 667,
+          "Winter": 39,
+          "Spring": 3
+        }
+      },
+      "Formal": {
+        "dominant": "Fall",
+        "confidence": 0.45,
+        "total": 1094,
+        "distribution": {
+          "Fall": 494,
+          "Summer": 458,
+          "Winter": 116,
+          "Spring": 26
+        }
+      }
+    }
+  },
+  "color_patterns": {
+    "title_word_to_baseColour": {
+      "white": {
+        "baseColour": "White",
+        "confidence": 0.97,
+        "count": 2970
+      },
+      "black": {
+        "baseColour": "Black",
+        "confidence": 1.0,
+        "count": 4907
+      },
+      "blue": {
+        "baseColour": "Blue",
+        "confidence": 0.72,
+        "count": 2505
+      },
+      "pink": {
+        "baseColour": "Pink",
+        "confidence": 1.0,
+        "count": 967
+      },
+      "grey": {
+        "baseColour": "Grey",
+        "confidence": 0.95,
+        "count": 1633
+      },
+      "red": {
+        "baseColour": "Red",
+        "confidence": 1.0,
+        "count": 1390
+      },
+      "purple": {
+        "baseColour": "Purple",
+        "confidence": 1.0,
+        "count": 886
+      },
+      "burgundy": {
+        "baseColour": "Burgundy",
+        "confidence": 1.0,
+        "count": 27
+      },
+      "green": {
+        "baseColour": "Green",
+        "confidence": 0.98,
+        "count": 1177
+      },
+      "navy": {
+        "baseColour": "Navy Blue",
+        "confidence": 1.0,
+        "count": 1081
+      },
+      "orange": {
+        "baseColour": "Orange",
+        "confidence": 1.0,
+        "count": 312
+      },
+      "brown": {
+        "baseColour": "Brown",
+        "confidence": 0.99,
+        "count": 1483
+      },
+      "beige": {
+        "baseColour": "Beige",
+        "confidence": 1.0,
+        "count": 411
+      },
+      "steel": {
+        "baseColour": "Steel",
+        "confidence": 1.0,
+        "count": 85
+      },
+      "off": {
+        "baseColour": "Off White",
+        "confidence": 1.0,
+        "count": 96
+      },
+      "peach": {
+        "baseColour": "Peach",
+        "confidence": 1.0,
+        "count": 79
+      },
+      "olive": {
+        "baseColour": "Olive",
+        "confidence": 1.0,
+        "count": 247
+      },
+      "maroon": {
+        "baseColour": "Maroon",
+        "confidence": 1.0,
+        "count": 321
+      },
+      "yellow": {
+        "baseColour": "Yellow",
+        "confidence": 1.0,
+        "count": 454
+      },
+      "teal": {
+        "baseColour": "Teal",
+        "confidence": 1.0,
+        "count": 77
+      },
+      "charcoal": {
+        "baseColour": "Charcoal",
+        "confidence": 1.0,
+        "count": 142
+      },
+      "lavender": {
+        "baseColour": "Lavender",
+        "confidence": 1.0,
+        "count": 89
+      },
+      "cream": {
+        "baseColour": "Cream",
+        "confidence": 1.0,
+        "count": 198
+      },
+      "mauve": {
+        "baseColour": "Mauve",
+        "confidence": 1.0,
+        "count": 17
+      },
+      "tan": {
+        "baseColour": "Tan",
+        "confidence": 1.0,
+        "count": 66
+      },
+      "gold": {
+        "baseColour": "Gold",
+        "confidence": 1.0,
+        "count": 155
+      },
+      "silver": {
+        "baseColour": "Silver",
+        "confidence": 1.0,
+        "count": 299
+      },
+      "mushroom": {
+        "baseColour": "Mushroom Brown",
+        "confidence": 1.0,
+        "count": 7
+      },
+      "multi": {
+        "baseColour": "Multi",
+        "confidence": 1.0,
+        "count": 131
+      },
+      "melange": {
+        "baseColour": "Grey Melange",
+        "confidence": 1.0,
+        "count": 63
+      },
+      "rust": {
+        "baseColour": "Rust",
+        "confidence": 1.0,
+        "count": 42
+      },
+      "turquoise": {
+        "baseColour": "Turquoise Blue",
+        "confidence": 1.0,
+        "count": 45
+      },
+      "copper": {
+        "baseColour": "Copper",
+        "confidence": 1.0,
+        "count": 30
+      },
+      "magenta": {
+        "baseColour": "Magenta",
+        "confidence": 1.0,
+        "count": 71
+      },
+      "metallic": {
+        "baseColour": "Metallic",
+        "confidence": 1.0,
+        "count": 9
+      },
+      "khaki": {
+        "baseColour": "Khaki",
+        "confidence": 1.0,
+        "count": 59
+      },
+      "sea": {
+        "baseColour": "Sea Green",
+        "confidence": 1.0,
+        "count": 16
+      },
+      "nude": {
+        "baseColour": "Nude",
+        "confidence": 1.0,
+        "count": 6
+      },
+      "taupe": {
+        "baseColour": "Taupe",
+        "confidence": 1.0,
+        "count": 10
+      },
+      "rose": {
+        "baseColour": "Rose",
+        "confidence": 1.0,
+        "count": 10
+      }
+    },
+    "multi_word_colors": [
+      "Fluorescent Green",
+      "Grey Melange",
+      "Lime Green",
+      "Mushroom Brown",
+      "Navy Blue",
+      "Off White",
+      "Sea Green",
+      "Turquoise Blue"
+    ],
+    "unique_colors": [
+      "Beige",
+      "Black",
+      "Blue",
+      "Brown",
+      "Burgundy",
+      "Charcoal",
+      "Copper",
+      "Cream",
+      "Fluorescent Green",
+      "Gold",
+      "Green",
+      "Grey",
+      "Grey Melange",
+      "Khaki",
+      "Lavender",
+      "Lime Green",
+      "Magenta",
+      "Maroon",
+      "Mauve",
+      "Metallic",
+      "Multi",
+      "Mushroom Brown",
+      "Navy Blue",
+      "Nude",
+      "Off White",
+      "Olive",
+      "Orange",
+      "Peach",
+      "Pink",
+      "Purple",
+      "Red",
+      "Rose",
+      "Rust",
+      "Sea Green",
+      "Silver",
+      "Steel",
+      "Tan",
+      "Taupe",
+      "Teal",
+      "Turquoise Blue",
+      "White",
+      "Yellow"
+    ]
+  },
+  "articletype_map": {
+    "normalization_map": {
+      "dial": {
+        "articleType": "Watches",
+        "confidence": 0.99,
+        "count": 845
+      },
+      "watch": {
+        "articleType": "Watches",
+        "confidence": 0.98,
+        "count": 1236
+      },
+      "q&q": {
+        "articleType": "Watches",
+        "confidence": 0.94,
+        "count": 101
+      },
+      "digital": {
+        "articleType": "Watches",
+        "confidence": 0.9,
+        "count": 111
+      },
+      "titan": {
+        "articleType": "Watches",
+        "confidence": 0.96,
+        "count": 71
+      },
+      "watches": {
+        "articleType": "Watches",
+        "confidence": 1.0,
+        "count": 140
+      },
+      "carrera": {
+        "articleType": "Watches",
+        "confidence": 1.0,
+        "count": 21
+      },
+      "esprit": {
+        "articleType": "Watches",
+        "confidence": 0.97,
+        "count": 68
+      },
+      "casio": {
+        "articleType": "Watches",
+        "confidence": 1.0,
+        "count": 243
+      },
+      "enticer": {
+        "articleType": "Watches",
+        "confidence": 1.0,
+        "count": 126
+      },
+      "analog": {
+        "articleType": "Watches",
+        "confidence": 1.0,
+        "count": 55
+      },
+      "being": {
+        "articleType": "Watches",
+        "confidence": 0.87,
+        "count": 13
+      },
+      "human": {
+        "articleType": "Watches",
+        "confidence": 1.0,
+        "count": 13
+      },
+      "aspen": {
+        "articleType": "Watches",
+        "confidence": 0.75,
+        "count": 9
+      },
+      "edifice": {
+        "articleType": "Watches",
+        "confidence": 1.0,
+        "count": 26
+      },
+      "multi-dial": {
+        "articleType": "Watches",
+        "confidence": 1.0,
+        "count": 14
+      },
+      "chronograph": {
+        "articleType": "Watches",
+        "confidence": 1.0,
+        "count": 181
+      },
+      "guess": {
+        "articleType": "Watches",
+        "confidence": 0.91,
+        "count": 43
+      },
+      "analogue": {
+        "articleType": "Watches",
+        "confidence": 1.0,
+        "count": 145
+      },
+      "silver-toned": {
+        "articleType": "Watches",
+        "confidence": 0.98,
+        "count": 50
+      },
+      "timex": {
+        "articleType": "Watches",
+        "confidence": 1.0,
+        "count": 61
+      },
+      "maxima": {
+        "articleType": "Watches",
+        "confidence": 0.93,
+        "count": 74
+      },
+      "skagen": {
+        "articleType": "Watches",
+        "confidence": 1.0,
+        "count": 17
+      },
+      "quartz": {
+        "articleType": "Watches",
+        "confidence": 0.83,
+        "count": 10
+      },
+      "attivo": {
+        "articleType": "Watches",
+        "confidence": 1.0,
+        "count": 19
+      },
+      "giordano": {
+        "articleType": "Watches",
+        "confidence": 0.96,
+        "count": 22
+      },
+      "g-shock": {
+        "articleType": "Watches",
+        "confidence": 0.95,
+        "count": 20
+      },
+      "citizen": {
+        "articleType": "Watches",
+        "confidence": 1.0,
+        "count": 31
+      },
+      "steel-toned": {
+        "articleType": "Watches",
+        "confidence": 1.0,
+        "count": 13
+      },
+      "ssteele": {
+        "articleType": "Watches",
+        "confidence": 1.0,
+        "count": 14
+      },
+      "youth": {
+        "articleType": "Watches",
+        "confidence": 0.88,
+        "count": 23
+      },
+      "series": {
+        "articleType": "Watches",
+        "confidence": 0.72,
+        "count": 13
+      },
+      "sports": {
+        "articleType": "Sports Shoes",
+        "confidence": 0.91,
+        "count": 987
+      },
+      "helix": {
+        "articleType": "Watches",
+        "confidence": 1.0,
+        "count": 15
+      },
+      "sliver": {
+        "articleType": "Watches",
+        "confidence": 0.75,
+        "count": 9
+      },
+      "houston": {
+        "articleType": "Watches",
+        "confidence": 0.91,
+        "count": 10
+      },
+      "denmark": {
+        "articleType": "Watches",
+        "confidence": 1.0,
+        "count": 10
+      },
+      "frame": {
+        "articleType": "Sunglasses",
+        "confidence": 0.83,
+        "count": 25
+      },
+      "sheen": {
+        "articleType": "Watches",
+        "confidence": 0.96,
+        "count": 25
+      },
+      "axis": {
+        "articleType": "Sports Shoes",
+        "confidence": 0.95,
+        "count": 18
+      },
+      "dual": {
+        "articleType": "Sports Shoes",
+        "confidence": 0.74,
+        "count": 20
+      },
+      "bikers": {
+        "articleType": "Sunglasses",
+        "confidence": 0.7,
+        "count": 7
+      },
+      "duramo": {
+        "articleType": "Sports Shoes",
+        "confidence": 0.72,
+        "count": 13
+      },
+      "round": {
+        "articleType": "Tshirts",
+        "confidence": 0.72,
+        "count": 33
+      },
+      "track": {
+        "articleType": "Track Pants",
+        "confidence": 0.9,
+        "count": 194
+      },
+      "top": {
+        "articleType": "Tops",
+        "confidence": 0.94,
+        "count": 886
+      },
+      "slim": {
+        "articleType": "Shirts",
+        "confidence": 0.76,
+        "count": 111
+      },
+      "funny": {
+        "articleType": "Tshirts",
+        "confidence": 0.9,
+        "count": 9
+      },
+      "mens": {
+        "articleType": "Tshirts",
+        "confidence": 0.81,
+        "count": 124
+      },
+      "genesis": {
+        "articleType": "Shirts",
+        "confidence": 0.71,
+        "count": 42
+      },
+      "scul": {
+        "articleType": "Shirts",
+        "confidence": 0.7,
+        "count": 28
+      },
+      "shirts": {
+        "articleType": "Shirts",
+        "confidence": 0.98,
+        "count": 413
+      },
+      "check": {
+        "articleType": "Shirts",
+        "confidence": 0.77,
+        "count": 459
+      },
+      "shirt": {
+        "articleType": "Shirts",
+        "confidence": 1.0,
+        "count": 1338
+      },
+      "formal": {
+        "articleType": "Formal Shoes",
+        "confidence": 0.73,
+        "count": 204
+      },
+      "polo": {
+        "articleType": "Tshirts",
+        "confidence": 0.88,
+        "count": 871
+      },
+      "checked": {
+        "articleType": "Shirts",
+        "confidence": 0.81,
+        "count": 102
+      },
+      "john": {
+        "articleType": "Shirts",
+        "confidence": 0.72,
+        "count": 140
+      },
+      "miller": {
+        "articleType": "Shirts",
+        "confidence": 0.8,
+        "count": 77
+      },
+      "highlander": {
+        "articleType": "Shirts",
+        "confidence": 0.76,
+        "count": 84
+      },
+      "ranger": {
+        "articleType": "Shirts",
+        "confidence": 0.77,
+        "count": 17
+      },
+      "claremont": {
+        "articleType": "Shirts",
+        "confidence": 1.0,
+        "count": 10
+      },
+      "myntra": {
+        "articleType": "Tshirts",
+        "confidence": 0.72,
+        "count": 234
+      },
+      "checks": {
+        "articleType": "Shirts",
+        "confidence": 0.76,
+        "count": 56
+      },
+      "the": {
+        "articleType": "Tshirts",
+        "confidence": 0.76,
+        "count": 68
+      },
+      "world": {
+        "articleType": "Tshirts",
+        "confidence": 0.79,
+        "count": 11
+      },
+      "tshirts": {
+        "articleType": "Tshirts",
+        "confidence": 0.98,
+        "count": 488
+      },
+      "poplin": {
+        "articleType": "Shirts",
+        "confidence": 0.86,
+        "count": 12
+      },
+      "gingham": {
+        "articleType": "Shirts",
+        "confidence": 1.0,
+        "count": 13
+      },
+      "tops": {
+        "articleType": "Tops",
+        "confidence": 0.93,
+        "count": 132
+      },
+      "catch": {
+        "articleType": "Shirts",
+        "confidence": 0.73,
+        "count": 8
+      },
+      "striper": {
+        "articleType": "Tshirts",
+        "confidence": 0.84,
+        "count": 26
+      },
+      "bling": {
+        "articleType": "Shirts",
+        "confidence": 0.8,
+        "count": 12
+      },
+      "rider": {
+        "articleType": "Tshirts",
+        "confidence": 0.88,
+        "count": 21
+      },
+      "graphic": {
+        "articleType": "Tshirts",
+        "confidence": 0.74,
+        "count": 138
+      },
+      "chest": {
+        "articleType": "Tshirts",
+        "confidence": 0.8,
+        "count": 8
+      },
+      "deccan": {
+        "articleType": "Tshirts",
+        "confidence": 0.8,
+        "count": 8
+      },
+      "chargers": {
+        "articleType": "Tshirts",
+        "confidence": 0.8,
+        "count": 8
+      },
+      "jones": {
+        "articleType": "Tshirts",
+        "confidence": 0.73,
+        "count": 8
+      },
+      "scarf": {
+        "articleType": "Scarves",
+        "confidence": 0.96,
+        "count": 69
+      },
+      "cult": {
+        "articleType": "Tshirts",
+        "confidence": 0.8,
+        "count": 8
+      },
+      "fragrance": {
+        "articleType": "Fragrance Gift Set",
+        "confidence": 0.89,
+        "count": 32
+      },
+      "perfume": {
+        "articleType": "Perfume and Body Mist",
+        "confidence": 0.95,
+        "count": 379
+      },
+      "deo": {
+        "articleType": "Deodorant",
+        "confidence": 0.94,
+        "count": 223
+      },
+      "hugo": {
+        "articleType": "Perfume and Body Mist",
+        "confidence": 0.73,
+        "count": 22
+      },
+      "gel": {
+        "articleType": "Sports Shoes",
+        "confidence": 0.81,
+        "count": 34
+      },
+      "perfumes": {
+        "articleType": "Perfume and Body Mist",
+        "confidence": 0.96,
+        "count": 24
+      },
+      "belt": {
+        "articleType": "Belts",
+        "confidence": 1.0,
+        "count": 386
+      },
+      "belts": {
+        "articleType": "Belts",
+        "confidence": 1.0,
+        "count": 51
+      },
+      "raymond": {
+        "articleType": "Socks",
+        "confidence": 0.91,
+        "count": 10
+      },
+      "capri": {
+        "articleType": "Capris",
+        "confidence": 0.78,
+        "count": 35
+      },
+      "jeans": {
+        "articleType": "Jeans",
+        "confidence": 0.89,
+        "count": 248
+      },
+      "ring": {
+        "articleType": "Ring",
+        "confidence": 0.82,
+        "count": 14
+      },
+      "max": {
+        "articleType": "Sports Shoes",
+        "confidence": 0.73,
+        "count": 48
+      },
+      "backpack": {
+        "articleType": "Backpacks",
+        "confidence": 1.0,
+        "count": 394
+      },
+      "backpacks": {
+        "articleType": "Backpacks",
+        "confidence": 0.97,
+        "count": 62
+      },
+      "footloose": {
+        "articleType": "Backpacks",
+        "confidence": 0.91,
+        "count": 10
+      },
+      "large": {
+        "articleType": "Tshirts",
+        "confidence": 0.77,
+        "count": 17
+      },
+      "air": {
+        "articleType": "Sports Shoes",
+        "confidence": 0.83,
+        "count": 135
+      },
+      "murcia": {
+        "articleType": "Handbags",
+        "confidence": 0.95,
+        "count": 167
+      },
+      "sling": {
+        "articleType": "Handbags",
+        "confidence": 0.95,
+        "count": 108
+      },
+      "skate": {
+        "articleType": "Casual Shoes",
+        "confidence": 0.85,
+        "count": 11
+      },
+      "leatherite": {
+        "articleType": "Handbags",
+        "confidence": 0.92,
+        "count": 12
+      },
+      "300": {
+        "articleType": "Sports Shoes",
+        "confidence": 0.88,
+        "count": 14
+      },
+      "rucksack": {
+        "articleType": "Rucksacks",
+        "confidence": 0.91,
+        "count": 10
+      },
+      "deos": {
+        "articleType": "Deodorant",
+        "confidence": 1.0,
+        "count": 22
+      },
+      "numero": {
+        "articleType": "Casual Shoes",
+        "confidence": 0.7,
+        "count": 82
+      },
+      "lomani": {
+        "articleType": "Deodorant",
+        "confidence": 1.0,
+        "count": 11
+      },
+      "good": {
+        "articleType": "Tshirts",
+        "confidence": 0.8,
+        "count": 8
+      },
+      "150": {
+        "articleType": "Perfume and Body Mist",
+        "confidence": 0.83,
+        "count": 15
+      },
+      "dunhill": {
+        "articleType": "Perfume and Body Mist",
+        "confidence": 0.83,
+        "count": 15
+      },
+      "essence": {
+        "articleType": "Bra",
+        "confidence": 0.94,
+        "count": 16
+      },
+      "pozo": {
+        "articleType": "Perfume and Body Mist",
+        "confidence": 0.91,
+        "count": 10
+      },
+      "india": {
+        "articleType": "Tshirts",
+        "confidence": 0.74,
+        "count": 14
+      },
+      "delicious": {
+        "articleType": "Perfume and Body Mist",
+        "confidence": 0.9,
+        "count": 9
+      },
+      "t-shirt": {
+        "articleType": "Tshirts",
+        "confidence": 0.98,
+        "count": 3392
+      },
+      "mr.": {
+        "articleType": "Tshirts",
+        "confidence": 0.83,
+        "count": 50
+      },
+      "tshirt": {
+        "articleType": "Tshirts",
+        "confidence": 1.0,
+        "count": 324
+      },
+      "status": {
+        "articleType": "Tshirts",
+        "confidence": 0.82,
+        "count": 66
+      },
+      "quo": {
+        "articleType": "Tshirts",
+        "confidence": 0.82,
+        "count": 65
+      },
+      "heroes": {
+        "articleType": "Tshirts",
+        "confidence": 0.8,
+        "count": 16
+      },
+      "inkfruit": {
+        "articleType": "Tshirts",
+        "confidence": 1.0,
+        "count": 101
+      },
+      "challenger": {
+        "articleType": "Tshirts",
+        "confidence": 0.87,
+        "count": 13
+      },
+      "superman": {
+        "articleType": "Tshirts",
+        "confidence": 0.83,
+        "count": 24
+      },
+      "tantra": {
+        "articleType": "Tshirts",
+        "confidence": 1.0,
+        "count": 183
+      },
+      "tiger": {
+        "articleType": "Tshirts",
+        "confidence": 0.75,
+        "count": 9
+      },
+      "pique": {
+        "articleType": "Tshirts",
+        "confidence": 1.0,
+        "count": 31
+      },
+      "mr.men": {
+        "articleType": "Tshirts",
+        "confidence": 0.96,
+        "count": 76
+      },
+      "comics": {
+        "articleType": "Tshirts",
+        "confidence": 0.93,
+        "count": 27
+      },
+      "t-shirts": {
+        "articleType": "Tshirts",
+        "confidence": 0.95,
+        "count": 167
+      },
+      "proline": {
+        "articleType": "Tshirts",
+        "confidence": 0.72,
+        "count": 142
+      },
+      "teen": {
+        "articleType": "Tshirts",
+        "confidence": 1.0,
+        "count": 25
+      },
+      "levi's": {
+        "articleType": "Tshirts",
+        "confidence": 0.96,
+        "count": 27
+      },
+      "chimp": {
+        "articleType": "Tshirts",
+        "confidence": 1.0,
+        "count": 17
+      },
+      "campbell": {
+        "articleType": "Tshirts",
+        "confidence": 1.0,
+        "count": 11
+      },
+      "jersey": {
+        "articleType": "Tshirts",
+        "confidence": 0.92,
+        "count": 99
+      },
+      "fifa": {
+        "articleType": "Tshirts",
+        "confidence": 0.8,
+        "count": 20
+      },
+      "music": {
+        "articleType": "Tshirts",
+        "confidence": 0.96,
+        "count": 22
+      },
+      "100": {
+        "articleType": "Perfume and Body Mist",
+        "confidence": 0.75,
+        "count": 21
+      },
+      "kid's": {
+        "articleType": "Tshirts",
+        "confidence": 0.78,
+        "count": 31
+      },
+      "authority": {
+        "articleType": "Tshirts",
+        "confidence": 0.91,
+        "count": 20
+      },
+      "photo": {
+        "articleType": "Tshirts",
+        "confidence": 0.86,
+        "count": 12
+      },
+      "sher": {
+        "articleType": "Tshirts",
+        "confidence": 1.0,
+        "count": 10
+      },
+      "singh": {
+        "articleType": "Tshirts",
+        "confidence": 1.0,
+        "count": 10
+      },
+      "jerseys": {
+        "articleType": "Tshirts",
+        "confidence": 1.0,
+        "count": 20
+      },
+      "beatles": {
+        "articleType": "Tshirts",
+        "confidence": 0.8,
+        "count": 8
+      },
+      "rugby": {
+        "articleType": "Tshirts",
+        "confidence": 1.0,
+        "count": 14
+      },
+      "angry": {
+        "articleType": "Tshirts",
+        "confidence": 1.0,
+        "count": 21
+      },
+      "birds": {
+        "articleType": "Tshirts",
+        "confidence": 0.95,
+        "count": 21
+      },
+      "mickey": {
+        "articleType": "Tshirts",
+        "confidence": 0.79,
+        "count": 22
+      },
+      "asics": {
+        "articleType": "Sports Shoes",
+        "confidence": 0.82,
+        "count": 41
+      },
+      "speak": {
+        "articleType": "Tshirts",
+        "confidence": 0.72,
+        "count": 34
+      },
+      "you": {
+        "articleType": "Tshirts",
+        "confidence": 0.88,
+        "count": 22
+      },
+      "dog": {
+        "articleType": "Tshirts",
+        "confidence": 1.0,
+        "count": 10
+      },
+      "not": {
+        "articleType": "Tshirts",
+        "confidence": 1.0,
+        "count": 14
+      },
+      "tee": {
+        "articleType": "Tshirts",
+        "confidence": 0.84,
+        "count": 48
+      },
+      "batman": {
+        "articleType": "Tshirts",
+        "confidence": 0.87,
+        "count": 27
+      },
+      "guerrilla": {
+        "articleType": "Tshirts",
+        "confidence": 1.0,
+        "count": 30
+      },
+      "tank": {
+        "articleType": "Tops",
+        "confidence": 0.75,
+        "count": 21
+      },
+      "detail": {
+        "articleType": "Tshirts",
+        "confidence": 0.82,
+        "count": 9
+      },
+      "miler": {
+        "articleType": "Tshirts",
+        "confidence": 1.0,
+        "count": 10
+      },
+      "ediots": {
+        "articleType": "Tshirts",
+        "confidence": 1.0,
+        "count": 10
+      },
+      "future": {
+        "articleType": "Casual Shoes",
+        "confidence": 0.72,
+        "count": 18
+      },
+      "book": {
+        "articleType": "Tshirts",
+        "confidence": 0.72,
+        "count": 13
+      },
+      "amazing": {
+        "articleType": "Tshirts",
+        "confidence": 0.91,
+        "count": 10
+      },
+      "spiderman": {
+        "articleType": "Tshirts",
+        "confidence": 0.79,
+        "count": 11
+      },
+      "run": {
+        "articleType": "Sports Shoes",
+        "confidence": 0.77,
+        "count": 17
+      },
+      "racerback": {
+        "articleType": "Tops",
+        "confidence": 0.8,
+        "count": 8
+      },
+      "zoom": {
+        "articleType": "Sports Shoes",
+        "confidence": 0.79,
+        "count": 26
+      },
+      "tunic": {
+        "articleType": "Tunics",
+        "confidence": 0.94,
+        "count": 135
+      },
+      "dreams": {
+        "articleType": "Night suits",
+        "confidence": 0.83,
+        "count": 58
+      },
+      "faas": {
+        "articleType": "Sports Shoes",
+        "confidence": 0.9,
+        "count": 19
+      },
+      "blues": {
+        "articleType": "Sunglasses",
+        "confidence": 0.71,
+        "count": 17
+      },
+      "romper": {
+        "articleType": "Rompers",
+        "confidence": 0.82,
+        "count": 9
+      },
+      "soft": {
+        "articleType": "Lipstick",
+        "confidence": 0.76,
+        "count": 22
+      },
+      "kalenji": {
+        "articleType": "Sports Shoes",
+        "confidence": 0.83,
+        "count": 19
+      },
+      "can": {
+        "articleType": "Casual Shoes",
+        "confidence": 0.7,
+        "count": 7
+      },
+      "trophy": {
+        "articleType": "Briefs",
+        "confidence": 0.82,
+        "count": 9
+      },
+      "evening": {
+        "articleType": "Sarees",
+        "confidence": 0.82,
+        "count": 18
+      },
+      "peep": {
+        "articleType": "Heels",
+        "confidence": 0.81,
+        "count": 13
+      },
+      "artengo": {
+        "articleType": "Sports Shoes",
+        "confidence": 0.86,
+        "count": 12
+      },
+      "pyjama": {
+        "articleType": "Night suits",
+        "confidence": 0.97,
+        "count": 38
+      },
+      "aviator": {
+        "articleType": "Sunglasses",
+        "confidence": 0.93,
+        "count": 43
+      },
+      "leggings": {
+        "articleType": "Leggings",
+        "confidence": 0.98,
+        "count": 110
+      },
+      "aneri": {
+        "articleType": "Kurtas",
+        "confidence": 0.74,
+        "count": 100
+      },
+      "vishudh": {
+        "articleType": "Kurtas",
+        "confidence": 0.73,
+        "count": 90
+      },
+      "patiala": {
+        "articleType": "Patiala",
+        "confidence": 0.72,
+        "count": 23
+      },
+      "jeggings": {
+        "articleType": "Jeggings",
+        "confidence": 0.75,
+        "count": 18
+      },
+      "salomon": {
+        "articleType": "Sports Shoes",
+        "confidence": 1.0,
+        "count": 11
+      },
+      "transform": {
+        "articleType": "Sports Shoes",
+        "confidence": 1.0,
+        "count": 10
+      },
+      "mercurial": {
+        "articleType": "Sports Shoes",
+        "confidence": 1.0,
+        "count": 11
+      },
+      "iii": {
+        "articleType": "Sports Shoes",
+        "confidence": 0.84,
+        "count": 27
+      },
+      "ballista": {
+        "articleType": "Sports Shoes",
+        "confidence": 1.0,
+        "count": 15
+      },
+      "premier": {
+        "articleType": "Sports Shoes",
+        "confidence": 0.89,
+        "count": 17
+      },
+      "downshifter": {
+        "articleType": "Sports Shoes",
+        "confidence": 1.0,
+        "count": 16
+      },
+      "dictate": {
+        "articleType": "Sports Shoes",
+        "confidence": 1.0,
+        "count": 10
+      },
+      "runner": {
+        "articleType": "Sports Shoes",
+        "confidence": 0.9,
+        "count": 19
+      },
+      "msl": {
+        "articleType": "Sports Shoes",
+        "confidence": 1.0,
+        "count": 26
+      },
+      "swift": {
+        "articleType": "Sports Shoes",
+        "confidence": 1.0,
+        "count": 14
+      },
+      "dls": {
+        "articleType": "Sports Shoes",
+        "confidence": 1.0,
+        "count": 15
+      },
+      "complete": {
+        "articleType": "Sports Shoes",
+        "confidence": 0.8,
+        "count": 8
+      },
+      "dart": {
+        "articleType": "Sports Shoes",
+        "confidence": 1.0,
+        "count": 14
+      },
+      "cushioning": {
+        "articleType": "Sports Shoes",
+        "confidence": 1.0,
+        "count": 13
+      },
+      "lunarglide": {
+        "articleType": "Sports Shoes",
+        "confidence": 1.0,
+        "count": 10
+      },
+      "trainer": {
+        "articleType": "Sports Shoes",
+        "confidence": 0.91,
+        "count": 20
+      },
+      "adizero": {
+        "articleType": "Sports Shoes",
+        "confidence": 0.8,
+        "count": 8
+      },
+      "lunarfly": {
+        "articleType": "Sports Shoes",
+        "confidence": 1.0,
+        "count": 10
+      },
+      "mid": {
+        "articleType": "Casual Shoes",
+        "confidence": 0.71,
+        "count": 41
+      },
+      "era": {
+        "articleType": "Casual Shoes",
+        "confidence": 0.75,
+        "count": 15
+      },
+      "ikonis": {
+        "articleType": "Sports Shoes",
+        "confidence": 0.91,
+        "count": 10
+      },
+      "sneakers": {
+        "articleType": "Casual Shoes",
+        "confidence": 0.75,
+        "count": 12
+      },
+      "uno": {
+        "articleType": "Casual Shoes",
+        "confidence": 0.71,
+        "count": 82
+      },
+      "vulc": {
+        "articleType": "Casual Shoes",
+        "confidence": 0.8,
+        "count": 8
+      },
+      "evo": {
+        "articleType": "Casual Shoes",
+        "confidence": 0.94,
+        "count": 16
+      },
+      "derby": {
+        "articleType": "Casual Shoes",
+        "confidence": 0.7,
+        "count": 7
+      },
+      "skirts": {
+        "articleType": "Skirts",
+        "confidence": 1.0,
+        "count": 21
+      },
+      "skirt": {
+        "articleType": "Skirts",
+        "confidence": 1.0,
+        "count": 60
+      },
+      "tube": {
+        "articleType": "Tops",
+        "confidence": 1.0,
+        "count": 10
+      },
+      "crepe": {
+        "articleType": "Sarees",
+        "confidence": 0.93,
+        "count": 14
+      },
+      "bra": {
+        "articleType": "Bra",
+        "confidence": 0.99,
+        "count": 288
+      },
+      "folklore": {
+        "articleType": "Kurtas",
+        "confidence": 0.97,
+        "count": 38
+      },
+      "kurti": {
+        "articleType": "Kurtis",
+        "confidence": 0.97,
+        "count": 117
+      },
+      "paris": {
+        "articleType": "Perfume and Body Mist",
+        "confidence": 0.85,
+        "count": 11
+      },
+      "wrap": {
+        "articleType": "Sunglasses",
+        "confidence": 0.77,
+        "count": 10
+      },
+      "vans": {
+        "articleType": "Casual Shoes",
+        "confidence": 0.99,
+        "count": 135
+      },
+      "slip-on": {
+        "articleType": "Casual Shoes",
+        "confidence": 0.8,
+        "count": 16
+      },
+      "converse": {
+        "articleType": "Casual Shoes",
+        "confidence": 0.8,
+        "count": 98
+      },
+      "chuck": {
+        "articleType": "Casual Shoes",
+        "confidence": 1.0,
+        "count": 19
+      },
+      "917": {
+        "articleType": "Casual Shoes",
+        "confidence": 1.0,
+        "count": 10
+      },
+      "benecio": {
+        "articleType": "Casual Shoes",
+        "confidence": 1.0,
+        "count": 13
+      },
+      "catwalk": {
+        "articleType": "Heels",
+        "confidence": 0.77,
+        "count": 212
+      },
+      "flats": {
+        "articleType": "Heels",
+        "confidence": 0.73,
+        "count": 203
+      },
+      "ankle": {
+        "articleType": "Socks",
+        "confidence": 0.83,
+        "count": 20
+      },
+      "pumps": {
+        "articleType": "Heels",
+        "confidence": 0.71,
+        "count": 10
+      },
+      "jodhpuri": {
+        "articleType": "Salwar",
+        "confidence": 1.0,
+        "count": 11
+      },
+      "necklace": {
+        "articleType": "Necklace and Chains",
+        "confidence": 1.0,
+        "count": 101
+      },
+      "jewellery": {
+        "articleType": "Jewellery Set",
+        "confidence": 0.93,
+        "count": 14
+      },
+      "handbag": {
+        "articleType": "Handbags",
+        "confidence": 1.0,
+        "count": 531
+      },
+      "kiara": {
+        "articleType": "Handbags",
+        "confidence": 1.0,
+        "count": 62
+      },
+      "handbags": {
+        "articleType": "Handbags",
+        "confidence": 0.99,
+        "count": 76
+      },
+      "peperone": {
+        "articleType": "Handbags",
+        "confidence": 0.73,
+        "count": 11
+      },
+      "tote": {
+        "articleType": "Handbags",
+        "confidence": 1.0,
+        "count": 34
+      },
+      "purse": {
+        "articleType": "Clutches",
+        "confidence": 0.92,
+        "count": 34
+      },
+      "mod-acc": {
+        "articleType": "Handbags",
+        "confidence": 0.7,
+        "count": 7
+      },
+      "shopper": {
+        "articleType": "Handbags",
+        "confidence": 1.0,
+        "count": 12
+      },
+      "clutch": {
+        "articleType": "Clutches",
+        "confidence": 0.98,
+        "count": 129
+      },
+      "tunics": {
+        "articleType": "Tunics",
+        "confidence": 1.0,
+        "count": 16
+      },
+      "alma": {
+        "articleType": "Kurtas",
+        "confidence": 0.98,
+        "count": 40
+      },
+      "sunglasses": {
+        "articleType": "Sunglasses",
+        "confidence": 0.98,
+        "count": 464
+      },
+      "diadem": {
+        "articleType": "Earrings",
+        "confidence": 0.79,
+        "count": 37
+      },
+      "earrings": {
+        "articleType": "Earrings",
+        "confidence": 0.98,
+        "count": 109
+      },
+      "rreverie": {
+        "articleType": "Earrings",
+        "confidence": 0.71,
+        "count": 20
+      },
+      "nail": {
+        "articleType": "Nail Polish",
+        "confidence": 0.98,
+        "count": 225
+      },
+      "polish": {
+        "articleType": "Nail Polish",
+        "confidence": 0.97,
+        "count": 115
+      },
+      "truewear": {
+        "articleType": "Nail Polish",
+        "confidence": 1.0,
+        "count": 18
+      },
+      "lacquer": {
+        "articleType": "Nail Polish",
+        "confidence": 1.0,
+        "count": 97
+      },
+      "fabulous": {
+        "articleType": "Nail Polish",
+        "confidence": 1.0,
+        "count": 16
+      },
+      "enamel": {
+        "articleType": "Nail Polish",
+        "confidence": 1.0,
+        "count": 11
+      },
+      "divine": {
+        "articleType": "Nail Polish",
+        "confidence": 1.0,
+        "count": 11
+      },
+      "exclusive": {
+        "articleType": "Nail Polish",
+        "confidence": 1.0,
+        "count": 15
+      },
+      "wallet": {
+        "articleType": "Wallets",
+        "confidence": 1.0,
+        "count": 410
+      },
+      "wallets": {
+        "articleType": "Wallets",
+        "confidence": 1.0,
+        "count": 21
+      },
+      "passport": {
+        "articleType": "Wallets",
+        "confidence": 0.79,
+        "count": 15
+      },
+      "holder": {
+        "articleType": "Wallets",
+        "confidence": 0.94,
+        "count": 16
+      },
+      "accessory": {
+        "articleType": "Accessory Gift Set",
+        "confidence": 0.95,
+        "count": 18
+      },
+      "cap": {
+        "articleType": "Caps",
+        "confidence": 0.97,
+        "count": 170
+      },
+      "trousers": {
+        "articleType": "Trousers",
+        "confidence": 1.0,
+        "count": 256
+      },
+      "trouser": {
+        "articleType": "Trousers",
+        "confidence": 1.0,
+        "count": 48
+      },
+      "shorts": {
+        "articleType": "Shorts",
+        "confidence": 0.91,
+        "count": 298
+      },
+      "kurta": {
+        "articleType": "Kurtas",
+        "confidence": 0.93,
+        "count": 762
+      },
+      "alayna": {
+        "articleType": "Kurtas",
+        "confidence": 1.0,
+        "count": 23
+      },
+      "span": {
+        "articleType": "Kurtas",
+        "confidence": 1.0,
+        "count": 21
+      },
+      "sushilas": {
+        "articleType": "Kurtas",
+        "confidence": 1.0,
+        "count": 13
+      },
+      "kurtas": {
+        "articleType": "Kurtas",
+        "confidence": 1.0,
+        "count": 85
+      },
+      "bottom": {
+        "articleType": "Track Pants",
+        "confidence": 0.9,
+        "count": 9
+      },
+      "prafful": {
+        "articleType": "Sarees",
+        "confidence": 0.96,
+        "count": 50
+      },
+      "jacket": {
+        "articleType": "Jackets",
+        "confidence": 0.92,
+        "count": 134
+      },
+      "jackets": {
+        "articleType": "Jackets",
+        "confidence": 0.98,
+        "count": 42
+      },
+      "fleece": {
+        "articleType": "Sweatshirts",
+        "confidence": 0.81,
+        "count": 13
+      },
+      "waistcoat": {
+        "articleType": "Waistcoat",
+        "confidence": 0.92,
+        "count": 11
+      },
+      "vest": {
+        "articleType": "Innerwear Vests",
+        "confidence": 0.94,
+        "count": 98
+      },
+      "wedges": {
+        "articleType": "Heels",
+        "confidence": 0.97,
+        "count": 66
+      },
+      "heels": {
+        "articleType": "Heels",
+        "confidence": 0.95,
+        "count": 166
+      },
+      "inc.": {
+        "articleType": "Heels",
+        "confidence": 0.87,
+        "count": 13
+      },
+      "thong": {
+        "articleType": "Flip Flops",
+        "confidence": 0.89,
+        "count": 42
+      },
+      "wedding": {
+        "articleType": "Sarees",
+        "confidence": 0.85,
+        "count": 29
+      },
+      "inc": {
+        "articleType": "Heels",
+        "confidence": 0.82,
+        "count": 14
+      },
+      "toes": {
+        "articleType": "Heels",
+        "confidence": 0.75,
+        "count": 12
+      },
+      "ballerinas": {
+        "articleType": "Flats",
+        "confidence": 0.91,
+        "count": 21
+      },
+      "flip": {
+        "articleType": "Flip Flops",
+        "confidence": 0.99,
+        "count": 535
+      },
+      "flops": {
+        "articleType": "Flip Flops",
+        "confidence": 0.98,
+        "count": 383
+      },
+      "flop": {
+        "articleType": "Flip Flops",
+        "confidence": 1.0,
+        "count": 153
+      },
+      "slippers": {
+        "articleType": "Flip Flops",
+        "confidence": 0.73,
+        "count": 62
+      },
+      "tread": {
+        "articleType": "Flip Flops",
+        "confidence": 0.8,
+        "count": 8
+      },
+      "solarsoft": {
+        "articleType": "Flip Flops",
+        "confidence": 0.92,
+        "count": 22
+      },
+      "coolers": {
+        "articleType": "Sandals",
+        "confidence": 0.75,
+        "count": 9
+      },
+      "liner": {
+        "articleType": "Lip Liner",
+        "confidence": 0.87,
+        "count": 27
+      },
+      "estd.": {
+        "articleType": "Sandals",
+        "confidence": 0.9,
+        "count": 9
+      },
+      "1977": {
+        "articleType": "Sandals",
+        "confidence": 0.9,
+        "count": 9
+      },
+      "capris": {
+        "articleType": "Capris",
+        "confidence": 0.92,
+        "count": 65
+      },
+      "pant": {
+        "articleType": "Track Pants",
+        "confidence": 0.94,
+        "count": 84
+      },
+      "tempo": {
+        "articleType": "Shorts",
+        "confidence": 1.0,
+        "count": 10
+      },
+      "deni": {
+        "articleType": "Jeans",
+        "confidence": 0.79,
+        "count": 11
+      },
+      "briefs": {
+        "articleType": "Briefs",
+        "confidence": 1.0,
+        "count": 344
+      },
+      "brief": {
+        "articleType": "Briefs",
+        "confidence": 0.99,
+        "count": 183
+      },
+      "dress": {
+        "articleType": "Dresses",
+        "confidence": 0.99,
+        "count": 274
+      },
+      "bikini": {
+        "articleType": "Briefs",
+        "confidence": 1.0,
+        "count": 57
+      },
+      "underwear": {
+        "articleType": "Briefs",
+        "confidence": 0.71,
+        "count": 10
+      },
+      "biara": {
+        "articleType": "Bra",
+        "confidence": 0.71,
+        "count": 20
+      },
+      "string": {
+        "articleType": "Briefs",
+        "confidence": 1.0,
+        "count": 13
+      },
+      "elance": {
+        "articleType": "Briefs",
+        "confidence": 0.9,
+        "count": 62
+      },
+      "8003": {
+        "articleType": "Briefs",
+        "confidence": 1.0,
+        "count": 12
+      },
+      "1010": {
+        "articleType": "Briefs",
+        "confidence": 1.0,
+        "count": 10
+      },
+      "1004": {
+        "articleType": "Briefs",
+        "confidence": 1.0,
+        "count": 13
+      },
+      "1009": {
+        "articleType": "Briefs",
+        "confidence": 1.0,
+        "count": 12
+      },
+      "trunks": {
+        "articleType": "Trunk",
+        "confidence": 0.99,
+        "count": 92
+      },
+      "opium": {
+        "articleType": "Sunglasses",
+        "confidence": 1.0,
+        "count": 12
+      },
+      "ray-ban": {
+        "articleType": "Sunglasses",
+        "confidence": 1.0,
+        "count": 53
+      },
+      "louis": {
+        "articleType": "Sunglasses",
+        "confidence": 1.0,
+        "count": 28
+      },
+      "philippe": {
+        "articleType": "Sunglasses",
+        "confidence": 1.0,
+        "count": 28
+      },
+      "oakley": {
+        "articleType": "Sunglasses",
+        "confidence": 1.0,
+        "count": 23
+      },
+      "idee": {
+        "articleType": "Sunglasses",
+        "confidence": 0.93,
+        "count": 26
+      },
+      "polaroid": {
+        "articleType": "Sunglasses",
+        "confidence": 0.91,
+        "count": 10
+      },
+      "eyewear": {
+        "articleType": "Sunglasses",
+        "confidence": 1.0,
+        "count": 39
+      },
+      "mayhem": {
+        "articleType": "Sunglasses",
+        "confidence": 1.0,
+        "count": 34
+      },
+      "protected": {
+        "articleType": "Sunglasses",
+        "confidence": 1.0,
+        "count": 10
+      },
+      "sunglass": {
+        "articleType": "Sunglasses",
+        "confidence": 1.0,
+        "count": 21
+      },
+      "rectangular": {
+        "articleType": "Sunglasses",
+        "confidence": 1.0,
+        "count": 11
+      },
+      "image": {
+        "articleType": "Sunglasses",
+        "confidence": 0.86,
+        "count": 12
+      },
+      "oversized": {
+        "articleType": "Sunglasses",
+        "confidence": 0.93,
+        "count": 14
+      },
+      "fnf": {
+        "articleType": "Sarees",
+        "confidence": 0.98,
+        "count": 104
+      },
+      "sari": {
+        "articleType": "Sarees",
+        "confidence": 1.0,
+        "count": 167
+      },
+      "saree": {
+        "articleType": "Sarees",
+        "confidence": 0.78,
+        "count": 47
+      },
+      "tie": {
+        "articleType": "Ties",
+        "confidence": 0.88,
+        "count": 101
+      },
+      "eau": {
+        "articleType": "Perfume and Body Mist",
+        "confidence": 1.0,
+        "count": 24
+      },
+      "hilton": {
+        "articleType": "Perfume and Body Mist",
+        "confidence": 1.0,
+        "count": 11
+      },
+      "pour": {
+        "articleType": "Perfume and Body Mist",
+        "confidence": 1.0,
+        "count": 11
+      },
+      "toilette": {
+        "articleType": "Perfume and Body Mist",
+        "confidence": 1.0,
+        "count": 16
+      },
+      "squad": {
+        "articleType": "Sweatshirts",
+        "confidence": 0.82,
+        "count": 9
+      },
+      "lipcolor": {
+        "articleType": "Lipstick",
+        "confidence": 1.0,
+        "count": 29
+      },
+      "lipstick": {
+        "articleType": "Lipstick",
+        "confidence": 0.99,
+        "count": 165
+      },
+      "matte": {
+        "articleType": "Lipstick",
+        "confidence": 0.98,
+        "count": 51
+      },
+      "velvet": {
+        "articleType": "Lipstick",
+        "confidence": 0.98,
+        "count": 42
+      },
+      "moistpetals": {
+        "articleType": "Lipstick",
+        "confidence": 0.92,
+        "count": 12
+      },
+      "tracksuit": {
+        "articleType": "Tracksuits",
+        "confidence": 0.89,
+        "count": 17
+      },
+      "tie+cufflink+pocket": {
+        "articleType": "Accessory Gift Set",
+        "confidence": 1.0,
+        "count": 13
+      },
+      "socks": {
+        "articleType": "Socks",
+        "confidence": 0.99,
+        "count": 394
+      },
+      "floater": {
+        "articleType": "Sandals",
+        "confidence": 0.87,
+        "count": 58
+      },
+      "dresses": {
+        "articleType": "Dresses",
+        "confidence": 1.0,
+        "count": 10
+      },
+      "bracelet": {
+        "articleType": "Bracelet",
+        "confidence": 1.0,
+        "count": 15
+      },
+      "bangle": {
+        "articleType": "Bangle",
+        "confidence": 0.88,
+        "count": 21
+      },
+      "innerwear": {
+        "articleType": "Innerwear Vests",
+        "confidence": 0.99,
+        "count": 131
+      },
+      "boxers": {
+        "articleType": "Boxers",
+        "confidence": 1.0,
+        "count": 28
+      },
+      "vests": {
+        "articleType": "Innerwear Vests",
+        "confidence": 1.0,
+        "count": 15
+      },
+      "kurtis": {
+        "articleType": "Kurtis",
+        "confidence": 1.0,
+        "count": 35
+      },
+      "nightdress": {
+        "articleType": "Nightdress",
+        "confidence": 0.92,
+        "count": 79
+      },
+      "sdl": {
+        "articleType": "Night suits",
+        "confidence": 0.85,
+        "count": 58
+      },
+      "sweater": {
+        "articleType": "Sweaters",
+        "confidence": 0.99,
+        "count": 124
+      },
+      "sweaters": {
+        "articleType": "Sweaters",
+        "confidence": 1.0,
+        "count": 72
+      },
+      "messenger": {
+        "articleType": "Messenger Bag",
+        "confidence": 0.86,
+        "count": 19
+      },
+      "jumpsuit": {
+        "articleType": "Jumpsuit",
+        "confidence": 0.83,
+        "count": 10
+      },
+      "full-coverage": {
+        "articleType": "Bra",
+        "confidence": 1.0,
+        "count": 37
+      },
+      "lovable": {
+        "articleType": "Bra",
+        "confidence": 1.0,
+        "count": 22
+      },
+      "moulded": {
+        "articleType": "Bra",
+        "confidence": 1.0,
+        "count": 12
+      },
+      "lift": {
+        "articleType": "Bra",
+        "confidence": 1.0,
+        "count": 12
+      },
+      "cufflinks": {
+        "articleType": "Cufflinks",
+        "confidence": 1.0,
+        "count": 29
+      },
+      "caps": {
+        "articleType": "Caps",
+        "confidence": 0.88,
+        "count": 21
+      },
+      "beanie": {
+        "articleType": "Caps",
+        "confidence": 0.92,
+        "count": 12
+      },
+      "age": {
+        "articleType": "Face Moisturisers",
+        "confidence": 0.8,
+        "count": 8
+      },
+      "pendant": {
+        "articleType": "Pendant",
+        "confidence": 0.85,
+        "count": 34
+      },
+      "sweatshirts": {
+        "articleType": "Sweatshirts",
+        "confidence": 1.0,
+        "count": 70
+      },
+      "sweatshirt": {
+        "articleType": "Sweatshirts",
+        "confidence": 1.0,
+        "count": 133
+      },
+      "mobile": {
+        "articleType": "Mobile Pouch",
+        "confidence": 1.0,
+        "count": 34
+      },
+      "pencil": {
+        "articleType": "Kajal and Eyeliner",
+        "confidence": 0.93,
+        "count": 13
+      },
+      "hair": {
+        "articleType": "Hair Colour",
+        "confidence": 0.94,
+        "count": 16
+      },
+      "muffler": {
+        "articleType": "Mufflers",
+        "confidence": 1.0,
+        "count": 22
+      },
+      "waist": {
+        "articleType": "Waist Pouch",
+        "confidence": 0.82,
+        "count": 14
+      },
+      "ties": {
+        "articleType": "Ties",
+        "confidence": 1.0,
+        "count": 18
+      },
+      "camisole": {
+        "articleType": "Camisoles",
+        "confidence": 1.0,
+        "count": 23
+      },
+      "gloss": {
+        "articleType": "Lip Gloss",
+        "confidence": 1.0,
+        "count": 57
+      },
+      "durable": {
+        "articleType": "Lip Gloss",
+        "confidence": 1.0,
+        "count": 14
+      },
+      "olay": {
+        "articleType": "Face Moisturisers",
+        "confidence": 0.73,
+        "count": 11
+      },
+      "duffle": {
+        "articleType": "Duffel Bag",
+        "confidence": 1.0,
+        "count": 48
+      },
+      "duffel": {
+        "articleType": "Duffel Bag",
+        "confidence": 1.0,
+        "count": 12
+      },
+      "stole": {
+        "articleType": "Stoles",
+        "confidence": 1.0,
+        "count": 44
+      },
+      "bath": {
+        "articleType": "Bath Robe",
+        "confidence": 1.0,
+        "count": 10
+      },
+      "suspenders": {
+        "articleType": "Suspenders",
+        "confidence": 1.0,
+        "count": 19
+      },
+      "mascara": {
+        "articleType": "Mascara",
+        "confidence": 1.0,
+        "count": 10
+      },
+      "bangles": {
+        "articleType": "Bangle",
+        "confidence": 1.0,
+        "count": 13
+      }
+    },
+    "articleType_counts": {
+      "Tshirts": 4673,
+      "Casual Shoes": 1799,
+      "Shirts": 1761,
+      "Sports Shoes": 1546,
+      "Watches": 1373,
+      "Tops": 1052,
+      "Handbags": 882,
+      "Kurtas": 852,
+      "Flip Flops": 625,
+      "Briefs": 542,
+      "Heels": 541,
+      "Sandals": 527,
+      "Sunglasses": 484,
+      "Backpacks": 478,
+      "Wallets": 449,
+      "Belts": 434,
+      "Perfume and Body Mist": 431,
+      "Socks": 382,
+      "Shorts": 369,
+      "Trousers": 319,
+      "Dresses": 306,
+      "Bra": 294,
+      "Flats": 289,
+      "Formal Shoes": 258,
+      "Deodorant": 257,
+      "Jeans": 253,
+      "Nail Polish": 225,
+      "Track Pants": 217,
+      "Sarees": 213,
+      "Sweatshirts": 206,
+      "Lipstick": 205,
+      "Caps": 201,
+      "Sweaters": 198,
+      "Jackets": 179,
+      "Clutches": 169,
+      "Kurtis": 157,
+      "Tunics": 155,
+      "Innerwear Vests": 154,
+      "Ties": 119,
+      "Leggings": 116,
+      "Capris": 113,
+      "Earrings": 110,
+      "Necklace and Chains": 102,
+      "Trunk": 93,
+      "Skirts": 84,
+      "Nightdress": 81,
+      "Kurta Sets": 80,
+      "Lip Gloss": 79,
+      "Scarves": 77,
+      "Night suits": 71,
+      "Duffel Bag": 65,
+      "Dupatta": 64,
+      "Laptop Bag": 57,
+      "Fragrance Gift Set": 50,
+      "Free Gifts": 50,
+      "Sports Sandals": 50,
+      "Lounge Pants": 45,
+      "Stoles": 45,
+      "Face Moisturisers": 40,
+      "Mobile Pouch": 39,
+      "Accessory Gift Set": 38,
+      "Boxers": 35,
+      "Lip Liner": 35,
+      "Pendant": 34,
+      "Bangle": 34,
+      "Cufflinks": 32,
+      "Messenger Bag": 28,
+      "Churidar": 27,
+      "Camisoles": 25,
+      "Tracksuits": 25,
+      "Patiala": 23,
+      "Mufflers": 23,
+      "Lounge Shorts": 22,
+      "Salwar": 20,
+      "Jewellery Set": 20,
+      "Suspenders": 19,
+      "Bracelet": 18,
+      "Jeggings": 18,
+      "Stockings": 17,
+      "Hair Colour": 17,
+      "Waist Pouch": 15,
+      "Jumpsuit": 14,
+      "Kajal and Eyeliner": 14,
+      "Ring": 14,
+      "Sunscreen": 13,
+      "Travel Accessory": 12,
+      "Bath Robe": 12,
+      "Swimwear": 12,
+      "Gloves": 12,
+      "Waistcoat": 11,
+      "Face Wash and Cleanser": 11,
+      "Mascara": 10,
+      "Rucksacks": 10,
+      "Rompers": 9,
+      "Water Bottle": 9,
+      "Mask and Peel": 9,
+      "Basketballs": 9,
+      "Clothing Set": 8,
+      "Lip Care": 7,
+      "Baby Dolls": 7,
+      "Blazers": 7,
+      "Booties": 6,
+      "Footballs": 6,
+      "Headband": 6,
+      "Tights": 6,
+      "Salwar and Dupatta": 6,
+      "Umbrellas": 5,
+      "Nail Essentials": 5,
+      "Shrug": 5,
+      "Rain Jacket": 5,
+      "Nehru Jackets": 4,
+      "Eyeshadow": 3,
+      "Hat": 3,
+      "Wristbands": 3,
+      "Tablet Sleeve": 3,
+      "Lehenga Choli": 3,
+      "Eye Cream": 3,
+      "Ties and Cufflinks": 2,
+      "Key chain": 2,
+      "Body Lotion": 2,
+      "Shoe Accessories": 2,
+      "Lip Plumper": 2,
+      "Face Scrub and Exfoliator": 2,
+      "Toner": 2,
+      "Robe": 2,
+      "Lounge Tshirts": 2,
+      "Hair Accessory": 1,
+      "Shoe Laces": 1,
+      "Ipad": 1,
+      "Body Wash and Scrub": 1,
+      "Trolley Bag": 1,
+      "Face Serum and Gel": 1,
+      "Shapewear": 1,
+      "Mens Grooming Kit": 1
+    }
+  },
+  "usage_patterns": {
+    "Tshirts": {
+      "dominant": "Casual",
+      "confidence": 0.85,
+      "total": 4673
+    },
+    "Casual Shoes": {
+      "dominant": "Casual",
+      "confidence": 0.99,
+      "total": 1799
+    },
+    "Shirts": {
+      "dominant": "Casual",
+      "confidence": 0.76,
+      "total": 1761
+    },
+    "Sports Shoes": {
+      "dominant": "Sports",
+      "confidence": 0.98,
+      "total": 1546
+    },
+    "Watches": {
+      "dominant": "Casual",
+      "confidence": 0.95,
+      "total": 1373
+    },
+    "Tops": {
+      "dominant": "Casual",
+      "confidence": 0.96,
+      "total": 1052
+    },
+    "Handbags": {
+      "dominant": "Casual",
+      "confidence": 0.99,
+      "total": 882
+    },
+    "Kurtas": {
+      "dominant": "Ethnic",
+      "confidence": 1.0,
+      "total": 852
+    },
+    "Flip Flops": {
+      "dominant": "Casual",
+      "confidence": 0.99,
+      "total": 625
+    },
+    "Briefs": {
+      "dominant": "Casual",
+      "confidence": 1.0,
+      "total": 542
+    },
+    "Heels": {
+      "dominant": "Casual",
+      "confidence": 0.95,
+      "total": 541
+    },
+    "Sandals": {
+      "dominant": "Casual",
+      "confidence": 0.97,
+      "total": 526
+    },
+    "Sunglasses": {
+      "dominant": "Casual",
+      "confidence": 0.99,
+      "total": 484
+    },
+    "Backpacks": {
+      "dominant": "Casual",
+      "confidence": 0.84,
+      "total": 478
+    },
+    "Wallets": {
+      "dominant": "Casual",
+      "confidence": 0.97,
+      "total": 449
+    },
+    "Belts": {
+      "dominant": "Casual",
+      "confidence": 0.86,
+      "total": 434
+    },
+    "Perfume and Body Mist": {
+      "dominant": "Casual",
+      "confidence": 1.0,
+      "total": 431
+    },
+    "Socks": {
+      "dominant": "Casual",
+      "confidence": 0.73,
+      "total": 382
+    },
+    "Shorts": {
+      "dominant": "Casual",
+      "confidence": 0.63,
+      "total": 369
+    },
+    "Trousers": {
+      "dominant": "Casual",
+      "confidence": 0.53,
+      "total": 319
+    },
+    "Dresses": {
+      "dominant": "Casual",
+      "confidence": 0.95,
+      "total": 306
+    },
+    "Bra": {
+      "dominant": "Casual",
+      "confidence": 0.96,
+      "total": 294
+    },
+    "Flats": {
+      "dominant": "Casual",
+      "confidence": 0.96,
+      "total": 289
+    },
+    "Formal Shoes": {
+      "dominant": "Formal",
+      "confidence": 0.91,
+      "total": 258
+    },
+    "Deodorant": {
+      "dominant": "Casual",
+      "confidence": 1.0,
+      "total": 257
+    },
+    "Jeans": {
+      "dominant": "Casual",
+      "confidence": 1.0,
+      "total": 253
+    },
+    "Nail Polish": {
+      "dominant": "Casual",
+      "confidence": 1.0,
+      "total": 225
+    },
+    "Track Pants": {
+      "dominant": "Sports",
+      "confidence": 0.63,
+      "total": 217
+    },
+    "Sarees": {
+      "dominant": "Ethnic",
+      "confidence": 1.0,
+      "total": 213
+    },
+    "Sweatshirts": {
+      "dominant": "Casual",
+      "confidence": 0.87,
+      "total": 206
+    },
+    "Lipstick": {
+      "dominant": "Casual",
+      "confidence": 1.0,
+      "total": 205
+    },
+    "Caps": {
+      "dominant": "Casual",
+      "confidence": 0.72,
+      "total": 201
+    },
+    "Sweaters": {
+      "dominant": "Casual",
+      "confidence": 0.97,
+      "total": 198
+    },
+    "Jackets": {
+      "dominant": "Casual",
+      "confidence": 0.72,
+      "total": 179
+    },
+    "Clutches": {
+      "dominant": "Casual",
+      "confidence": 0.98,
+      "total": 169
+    },
+    "Kurtis": {
+      "dominant": "Ethnic",
+      "confidence": 0.99,
+      "total": 157
+    },
+    "Tunics": {
+      "dominant": "Casual",
+      "confidence": 0.87,
+      "total": 155
+    },
+    "Innerwear Vests": {
+      "dominant": "Casual",
+      "confidence": 1.0,
+      "total": 154
+    },
+    "Ties": {
+      "dominant": "Formal",
+      "confidence": 0.71,
+      "total": 119
+    },
+    "Leggings": {
+      "dominant": "Casual",
+      "confidence": 0.78,
+      "total": 116
+    },
+    "Capris": {
+      "dominant": "Casual",
+      "confidence": 0.65,
+      "total": 113
+    },
+    "Earrings": {
+      "dominant": "Casual",
+      "confidence": 0.64,
+      "total": 110
+    },
+    "Necklace and Chains": {
+      "dominant": "Casual",
+      "confidence": 0.96,
+      "total": 102
+    },
+    "Trunk": {
+      "dominant": "Casual",
+      "confidence": 1.0,
+      "total": 93
+    },
+    "Skirts": {
+      "dominant": "Casual",
+      "confidence": 0.74,
+      "total": 84
+    },
+    "Nightdress": {
+      "dominant": "Casual",
+      "confidence": 1.0,
+      "total": 81
+    },
+    "Kurta Sets": {
+      "dominant": "Ethnic",
+      "confidence": 1.0,
+      "total": 80
+    },
+    "Lip Gloss": {
+      "dominant": "Casual",
+      "confidence": 1.0,
+      "total": 79
+    },
+    "Scarves": {
+      "dominant": "Casual",
+      "confidence": 1.0,
+      "total": 77
+    },
+    "Night suits": {
+      "dominant": "Casual",
+      "confidence": 1.0,
+      "total": 71
+    },
+    "Duffel Bag": {
+      "dominant": "Casual",
+      "confidence": 0.91,
+      "total": 65
+    },
+    "Dupatta": {
+      "dominant": "Ethnic",
+      "confidence": 1.0,
+      "total": 64
+    },
+    "Laptop Bag": {
+      "dominant": "Casual",
+      "confidence": 1.0,
+      "total": 57
+    },
+    "Fragrance Gift Set": {
+      "dominant": "Casual",
+      "confidence": 1.0,
+      "total": 50
+    },
+    "Free Gifts": {
+      "dominant": "Casual",
+      "confidence": 0.7,
+      "total": 50
+    },
+    "Sports Sandals": {
+      "dominant": "Casual",
+      "confidence": 0.96,
+      "total": 50
+    },
+    "Lounge Pants": {
+      "dominant": "Casual",
+      "confidence": 0.71,
+      "total": 45
+    },
+    "Stoles": {
+      "dominant": "Ethnic",
+      "confidence": 0.6,
+      "total": 45
+    },
+    "Face Moisturisers": {
+      "dominant": "Casual",
+      "confidence": 1.0,
+      "total": 40
+    },
+    "Mobile Pouch": {
+      "dominant": "Casual",
+      "confidence": 0.97,
+      "total": 39
+    },
+    "Accessory Gift Set": {
+      "dominant": "Formal",
+      "confidence": 0.74,
+      "total": 38
+    },
+    "Boxers": {
+      "dominant": "Casual",
+      "confidence": 1.0,
+      "total": 35
+    },
+    "Lip Liner": {
+      "dominant": "Casual",
+      "confidence": 1.0,
+      "total": 35
+    },
+    "Pendant": {
+      "dominant": "Casual",
+      "confidence": 0.88,
+      "total": 34
+    },
+    "Bangle": {
+      "dominant": "Casual",
+      "confidence": 0.91,
+      "total": 34
+    },
+    "Cufflinks": {
+      "dominant": "Casual",
+      "confidence": 0.5,
+      "total": 32
+    },
+    "Messenger Bag": {
+      "dominant": "Casual",
+      "confidence": 1.0,
+      "total": 28
+    },
+    "Churidar": {
+      "dominant": "Ethnic",
+      "confidence": 1.0,
+      "total": 27
+    },
+    "Camisoles": {
+      "dominant": "Casual",
+      "confidence": 1.0,
+      "total": 25
+    },
+    "Tracksuits": {
+      "dominant": "Sports",
+      "confidence": 0.76,
+      "total": 25
+    },
+    "Patiala": {
+      "dominant": "Ethnic",
+      "confidence": 1.0,
+      "total": 23
+    },
+    "Mufflers": {
+      "dominant": "Casual",
+      "confidence": 1.0,
+      "total": 23
+    },
+    "Lounge Shorts": {
+      "dominant": "Casual",
+      "confidence": 0.91,
+      "total": 22
+    },
+    "Salwar": {
+      "dominant": "Ethnic",
+      "confidence": 1.0,
+      "total": 20
+    },
+    "Jewellery Set": {
+      "dominant": "Casual",
+      "confidence": 0.8,
+      "total": 20
+    },
+    "Suspenders": {
+      "dominant": "Formal",
+      "confidence": 1.0,
+      "total": 19
+    },
+    "Bracelet": {
+      "dominant": "Casual",
+      "confidence": 0.94,
+      "total": 18
+    },
+    "Jeggings": {
+      "dominant": "Casual",
+      "confidence": 1.0,
+      "total": 18
+    },
+    "Stockings": {
+      "dominant": "Casual",
+      "confidence": 1.0,
+      "total": 17
+    },
+    "Hair Colour": {
+      "dominant": "Casual",
+      "confidence": 1.0,
+      "total": 17
+    },
+    "Waist Pouch": {
+      "dominant": "Casual",
+      "confidence": 1.0,
+      "total": 15
+    },
+    "Jumpsuit": {
+      "dominant": "Casual",
+      "confidence": 1.0,
+      "total": 14
+    },
+    "Kajal and Eyeliner": {
+      "dominant": "Casual",
+      "confidence": 1.0,
+      "total": 14
+    },
+    "Ring": {
+      "dominant": "Casual",
+      "confidence": 1.0,
+      "total": 14
+    },
+    "Sunscreen": {
+      "dominant": "Casual",
+      "confidence": 1.0,
+      "total": 13
+    },
+    "Travel Accessory": {
+      "dominant": "Casual",
+      "confidence": 1.0,
+      "total": 12
+    },
+    "Bath Robe": {
+      "dominant": "Casual",
+      "confidence": 1.0,
+      "total": 12
+    },
+    "Swimwear": {
+      "dominant": "Sports",
+      "confidence": 0.67,
+      "total": 12
+    },
+    "Gloves": {
+      "dominant": "Casual",
+      "confidence": 1.0,
+      "total": 12
+    },
+    "Waistcoat": {
+      "dominant": "Casual",
+      "confidence": 0.91,
+      "total": 11
+    },
+    "Face Wash and Cleanser": {
+      "dominant": "Casual",
+      "confidence": 1.0,
+      "total": 11
+    },
+    "Mascara": {
+      "dominant": "Casual",
+      "confidence": 1.0,
+      "total": 10
+    },
+    "Rucksacks": {
+      "dominant": "Travel",
+      "confidence": 0.5,
+      "total": 10
+    }
+  }
+}

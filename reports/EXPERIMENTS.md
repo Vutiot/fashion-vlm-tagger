@@ -524,17 +524,269 @@ Loss dropped 97% (2.87 → 0.075). Best eval loss at step 6000 (0.118). Training
 
 ---
 
+### Run 6: V0++ Qwen3-VL-2B — Data-Driven Optimized Prompt
+
+**Date**: 2026-03-31
+**Samples**: 50 (same seed=42)
+**Model**: Qwen/Qwen3-VL-2B-Instruct (FP16, same as V0/V0+)
+
+#### Approach
+
+A vocabulary study on the full 25,918 training samples (`scripts/vocab_study.py`) revealed exploitable patterns:
+- **articleType normalization**: title words map deterministically to canonical types (e.g. "t-shirt"→Tshirts 98%, "kurta"→Kurtas 93%)
+- **Season rules**: season is almost entirely determined by articleType (Watches→Winter 96%, Perfume→Spring 100%, Flip Flops→Summer 55%)
+- **Usage rules**: Kurtas→Ethnic 100%, Sports Shoes→Sports 98%, most others→Casual
+- **Hierarchical taxonomy**: complete masterCategory→subCategory→articleType tree with counts
+
+Four prompt variants were tested, each addressing different V0+ weaknesses:
+
+1. **taxonomy**: Category hierarchy tree + enum values
+2. **rules**: Explicit parsing rules (title structure, season rules, usage rules, color mapping)
+3. **fewshot**: 3 diverse examples + enum values
+4. **combined**: Taxonomy + rules + examples (compact, ~3950 chars)
+
+#### Results
+
+| Attribute | V0+ | taxonomy | rules | fewshot | combined | V0+→best |
+|-----------|------|----------|-------|---------|----------|----------|
+| gender | 98.0% | 18.0% | 98.0% | 96.0% | **96.0%** | -2.0% |
+| masterCategory | 48.0% | 92.0% | 88.0% | 78.0% | **98.0%** | **+50.0%** |
+| subCategory | 82.0% | 76.0% | 0.0% | 80.0% | **78.0%** | -4.0% |
+| articleType | 8.0% | 36.0% | 36.0% | 44.0% | **72.0%** | **+64.0%** |
+| baseColour | 86.0% | 20.0% | 86.0% | 84.0% | **84.0%** | -2.0% |
+| season | 32.0% | 4.0% | 32.0% | 30.0% | **40.0%** | +8.0% |
+| usage | 84.0% | 20.0% | 76.0% | 84.0% | **84.0%** | +0.0% |
+| **Exact Match** | **4.0%** | **0.0%** | **0.0%** | **8.0%** | **14.0%** | **+10.0%** |
+| **Avg per-attr** | **62.6%** | **38.0%** | **59.4%** | **70.9%** | **78.9%** | **+16.3%** |
+
+#### Per-category exact match (combined)
+
+| Category | V0+ | combined |
+|----------|-----|----------|
+| Accessories | 0.0% | 14.3% |
+| Apparel | 9.1% | 13.6% |
+| Footwear | 0.0% | 15.4% |
+| Personal Care | 0.0% | 0.0% |
+
+#### Analysis
+
+**1. Combined prompt wins (14% EM, up from 4%)**
+
+Only the combined variant successfully balances all 7 attributes. Individual strategies excel on one dimension but catastrophically hurt others:
+- **taxonomy alone** overwhelms the 2B model: gender drops 98%→18%, baseColour 86%→20%, usage 84%→20%. The model reads the long taxonomy and only outputs category fields (gender/colour/season/usage literally missing from predictions).
+- **rules alone** has no subCategory values listed (0% accuracy) — the rules reference "see taxonomy" but there is no taxonomy in the rules prompt.
+- **fewshot alone** provides modest gains (8% EM) but without the taxonomy, articleType stays at 44%.
+
+**2. articleType: 8% → 72% (+64%)**
+
+The combined prompt's taxonomy tree teaches the model the exact vocabulary of 143 article types. This was the V0+ bottleneck — too many values to list flat. The hierarchical grouping (subCategory→articleType) makes it digestible even for a 2B model.
+
+**3. season: 32% → 40% (+8%)**
+
+Modest improvement. The explicit season rules help, but the 2B model's limited reasoning capacity means it still struggles with this inference task. Season remains the hardest attribute.
+
+**4. Small models need carefully balanced prompts**
+
+The key lesson: for a 2B model, more information is not always better. The taxonomy prompt (2868 chars) degraded performance vs V0+ (1380 chars) on 4 of 7 attributes. Only the combined prompt (3952 chars), which anchors the taxonomy with examples and rules, achieves synergistic gains.
+
+**Conclusion**: Data-driven prompt engineering improves Qwen 2B from 4% to 14% exact match — a 3.5x improvement. However, this is still far below fine-tuning (58% EM), confirming the article's thesis: prompt engineering has diminishing returns for complex extraction tasks with large label spaces.
+
+---
+
+### Run 7: Mistral Small 4 — NVIDIA Build API (Optimized Prompt)
+
+**Date**: 2026-03-31
+**Samples**: 50 (same seed=42)
+**Model**: Mistral Small 4 (mistralai/mistral-small-4-119b-2603) — 119B MoE, 6.5B active parameters
+**API**: NVIDIA Build (`https://integrate.api.nvidia.com/v1`)
+**Decoding**: temperature=0.0 (greedy)
+
+#### Hypothesis
+
+A 60x larger model (119B vs 2B) with rich, data-driven prompts should significantly outperform Qwen 2B on pure prompting. Can it close the gap to fine-tuning (58% EM)?
+
+#### Results
+
+| Attribute | V0+ | taxonomy | rules | fewshot | combined | V0+→best |
+|-----------|------|----------|-------|---------|----------|----------|
+| gender | 96.0% | 96.0% | 94.0% | 94.0% | **94.0%** | -2.0% |
+| masterCategory | 96.0% | 92.0% | 98.0% | 100.0% | **92.0%** | -4.0% |
+| subCategory | 88.0% | 86.0% | 18.0% | 94.0% | **86.0%** | -2.0% |
+| articleType | 16.0% | 74.0% | 16.0% | 46.0% | **86.0%** | **+70.0%** |
+| baseColour | 90.0% | 86.0% | 88.0% | 86.0% | **82.0%** | -8.0% |
+| season | 28.0% | 32.0% | 52.0% | 50.0% | **56.0%** | **+28.0%** |
+| usage | 84.0% | 72.0% | 88.0% | 86.0% | **88.0%** | +4.0% |
+| **Exact Match** | **4.0%** | **16.0%** | **0.0%** | **16.0%** | **30.0%** | **+26.0%** |
+| **Avg per-attr** | **71.1%** | **76.9%** | **64.9%** | **79.4%** | **83.4%** | **+12.3%** |
+
+#### Per-category exact match (combined)
+
+| Category | V0+ | combined |
+|----------|-----|----------|
+| Accessories | 7.1% | 35.7% |
+| Apparel | 0.0% | 36.4% |
+| Footwear | 7.7% | 15.4% |
+| Personal Care | 0.0% | 0.0% |
+
+#### Cross-model comparison (combined prompt only)
+
+| Attribute | Qwen 2B | Mistral 119B | Delta |
+|-----------|---------|-------------|-------|
+| gender | 96.0% | 94.0% | -2.0% |
+| masterCategory | 98.0% | 92.0% | -6.0% |
+| subCategory | 78.0% | 86.0% | +8.0% |
+| articleType | 72.0% | **86.0%** | **+14.0%** |
+| baseColour | 84.0% | 82.0% | -2.0% |
+| season | 40.0% | **56.0%** | **+16.0%** |
+| usage | 84.0% | 88.0% | +4.0% |
+| **Exact Match** | **14.0%** | **30.0%** | **+16.0%** |
+
+#### Analysis
+
+**1. Mistral combined achieves 30% EM — 7.5x over naive V0+ (4%)**
+
+The combined prompt with taxonomy, rules, and examples pushes Mistral Small 4 to 30% exact match, doubling Qwen 2B's 14% on the same prompt strategy. The larger model can leverage the richer prompt without being overwhelmed.
+
+**2. articleType: 16% → 86% (+70%) — the largest single-attribute gain**
+
+The taxonomy tree is even more effective on Mistral than Qwen (86% vs 72%). The larger model better maps title words to the 143-value articleType vocabulary when given the hierarchical grouping.
+
+**3. season: 28% → 56% (+28%) — rules help significantly**
+
+Mistral's stronger reasoning lets it apply the explicit season rules more consistently than Qwen (56% vs 40%). However, 56% is still well below the fine-tuned 2B model (76%), confirming that season prediction benefits from learning from thousands of examples.
+
+**4. V0+ is surprisingly strong on simple attributes**
+
+Mistral V0+ already achieves 96% on gender, masterCategory and 90% on baseColour — higher than Qwen V0+ on masterCategory (48%). The larger model's world knowledge helps on structured attributes even without the taxonomy.
+
+**5. rules prompt alone fails on subCategory (18%)**
+
+Same issue as Qwen: the rules prompt references a taxonomy that isn't included. The rules work best for season and usage but need the taxonomy for category-based attributes.
+
+**6. Still falls short of fine-tuning**
+
+| Method | EM | Avg | Model |
+|--------|-----|-----|-------|
+| V0+ prompt | 4% | 71% | Mistral 119B |
+| V0++ combined | **30%** | **83%** | Mistral 119B |
+| V2 LoRA fine-tuned | **58%** | **93%** | Qwen 2B |
+
+Even with a 60x larger model and optimized prompts, prompt engineering achieves only ~52% of the fine-tuned 2B model's exact match. The remaining gap is in: colour shade distinctions (82% vs 92%), season inference (56% vs 76%), and the long tail of articleType (86% vs 98%). Fine-tuning on 25k examples teaches these nuances implicitly from data, which no prompt can fully replicate.
+
+**Conclusion**: Mistral Small 4 with data-driven prompts reaches 30% exact match — a massive improvement over naive prompting (4%) but still roughly half the fine-tuned 2B result (58%). This reinforces the article's finding: for structured extraction with large label spaces, fine-tuning on a small model consistently outperforms prompting on a large model. The optimal strategy is likely combining both: fine-tuning Mistral-class models for even higher accuracy.
+
+---
+
+### Run 8: Many-Shot Mistral Small 4 — Training Examples as Prompt
+
+**Date**: 2026-03-31
+**Samples**: 50 (same seed=42)
+**Model**: Mistral Small 4 (mistralai/mistral-small-4-119b-2603, 119B MoE, 256K context)
+**API**: NVIDIA Build (`https://integrate.api.nvidia.com/v1`)
+
+#### Hypothesis
+
+Instead of crafting rules and taxonomy, dump as many labeled training examples as possible into Mistral's 256K context window and let the model learn patterns by demonstration. With ~60 tokens per example, the theoretical maximum is ~4200 examples — roughly 16% of the 25,918 training set.
+
+#### Prompt structure
+
+```
+You extract 7 product attributes from a fashion product title and image.
+Respond with valid JSON only. Each value must be a SINGLE string, not a list.
+
+## {N} labeled examples:
+Title: "Puma Men Sunbleach White T-shirt" → {"gender": "Men", ...}
+Title: "Fossil Women Quartz Gold Analog Watch" → {"gender": "Women", ...}
+... (N examples, shuffled with seed=42)
+
+## Valid values
+gender: Men, Women, Boys, Girls, Unisex
+[enum lists for all 7 attributes]
+```
+
+Examples selected by shuffling all 25,918 training records (seed=42) and taking the first N — preserving the natural distribution across categories.
+
+#### Results — Scaling Curve
+
+| N examples | % of train set | Prompt tokens | Exact Match | Avg Per-Attr |
+|------------|---------------|--------------|-------------|-------------|
+| 100 | 0.4% | ~6K | 28.0% | 85.4% |
+| 500 | 1.9% | ~33K | 46.0% | 89.4% |
+| **1000** | **3.9%** | **~66K** | **48.0%** | **89.4%** |
+| 2000 | 7.7% | ~132K | 44.0% | 88.9% |
+| **3500** | **13.5%** | **~230K** | **48.0%** | **90.6%** |
+| 4000 | 15.4% | ~265K | ❌ exceeds 262K limit | — |
+
+#### Per-attribute accuracy by number of examples
+
+| Attribute | N=100 | N=500 | N=1000 | N=2000 | N=3500 |
+|-----------|-------|-------|--------|--------|--------|
+| gender | 98.0% | 100.0% | 100.0% | 100.0% | 98.0% |
+| masterCategory | 100.0% | 100.0% | 100.0% | 100.0% | 100.0% |
+| subCategory | 94.0% | 98.0% | 98.0% | 94.0% | 98.0% |
+| articleType | 86.0% | 92.0% | 92.0% | 94.0% | 94.0% |
+| baseColour | 88.0% | 92.0% | 92.0% | 90.0% | 92.0% |
+| season | 46.0% | 56.0% | 56.0% | 56.0% | **62.0%** |
+| usage | 86.0% | 88.0% | 88.0% | 88.0% | **90.0%** |
+
+#### Per-category exact match by number of examples
+
+| Category | N=100 | N=500 | N=1000 | N=2000 | N=3500 |
+|----------|-------|-------|--------|--------|--------|
+| Accessories | 28.6% | 50.0% | 50.0% | 42.9% | **57.1%** |
+| Apparel | 22.7% | 45.5% | 45.5% | 45.5% | **50.0%** |
+| Footwear | 30.8% | 38.5% | 46.2% | 38.5% | 30.8% |
+| Personal Care | 100.0% | 100.0% | 100.0% | 100.0% | 100.0% |
+
+#### Analysis
+
+**1. Many-shot achieves 48% EM — 83% of the fine-tuned 2B result (58%)**
+
+This is the best prompt-only result so far, nearly closing the gap to fine-tuning. 1000 examples in context does what our best V0++ combined prompt (30% EM) could not: it teaches the model the full articleType vocabulary, season patterns, and inter-attribute dependencies through sheer volume of demonstrations.
+
+**2. Scaling curve plateaus around 500 examples (46% EM)**
+
+The biggest jump is from 100→500 examples (+18% EM). After 500, gains are marginal:
+- 500→1000: +2% EM (from 46% to 48%)
+- 1000→3500: +0% EM (48% to 48%), but avg per-attribute improves (89.4%→90.6%)
+- 2000 actually dips to 44% EM — a "lost in the middle" effect where the model struggles to attend to examples buried deep in a 132K-token prompt
+
+**3. 3500 examples is the practical maximum**
+
+At 3500 examples (~230K tokens), the prompt nearly fills the 262K context limit (adding the user message with base64 image pushes the total to ~232K). 4000 examples (265K tokens) exceeds the limit and fails. The 3500 result (48% EM, 90.6% avg) is the best average per-attribute accuracy across all scales, with season reaching 62% and usage 90%.
+
+**4. season remains the bottleneck (max 62%)**
+
+Even with 3500 training examples showing the correct season for each product type, the model still misclassifies 38% of seasons. The fine-tuned model achieves 76% on season — the 14% gap comes from the fine-tuned model having seen the other 22,418 training examples during weight updates, not just in context.
+
+**5. Comparison with all methods**
+
+| Method | EM | Avg | Model | Approach |
+|--------|-----|-----|-------|----------|
+| V0+ (enum prompt) | 4% | 71% | Mistral 119B | 10 lines of instructions |
+| V0++ (data-driven prompt) | 30% | 83% | Mistral 119B | Taxonomy + rules + 5 examples |
+| **Many-shot (1000 ex)** | **48%** | **89%** | **Mistral 119B** | **1000 training examples in context** |
+| V2 LoRA fine-tuned | 58% | 93% | Qwen 2B | 25,918 examples, 7h training |
+| V3 LoRA fine-tuned | 64% | 93% | Qwen 8B | 25,918 examples, Kaggle T4 |
+
+**Conclusion**: Many-shot prompting with 1000 training examples reaches 48% exact match — remarkably close to the fine-tuned 2B model (58%) and far above any crafted prompt (30%). This demonstrates that for structured extraction tasks, raw examples beat hand-crafted rules. However, fine-tuning still wins because: (a) it sees all 25,918 examples across multiple epochs, (b) gradient updates permanently encode patterns into weights rather than relying on attention over a long context, and (c) the model doesn't face the "lost in the middle" attention degradation that limits many-shot scaling. The optimal strategy would be fine-tuning a Mistral-class model on the full training set.
+
+---
+
 ## Summary
 
 | Run | Method | Exact Match | Avg Per-Attr | Engineering effort |
 |-----|--------|-------------|-------------|-------------------|
 | V0 | Naive prompt | 0% | 31% | 5 min |
 | V0+ | Enum values in prompt | 4% | 63% | 30 min |
+| V0++ Qwen | Data-driven prompt (2B) | 14% | 79% | 2 hours (vocab study + prompts) |
+| V0++ Mistral | Data-driven prompt (119B, NVIDIA API) | 30% | 83% | 2 hours + API |
+| **Many-shot** | **1000 examples in context (119B)** | **48%** | **89%** | **No training, just data** |
 | V2 | LoRA fine-tuning 2B (3 epochs) | 58% | 93% | 7 hours training |
 | V2+Guided | V2 + vLLM guided_json | 58% | 93% | +10 min setup |
 | **V3** | **LoRA fine-tuning 8B (~2 epochs)** | **64%** | **93%** | **Kaggle T4** |
 
-The fine-tuned 2B model achieves **93% average per-attribute accuracy** and **58% exact match**, up from 0% with naive prompting. Scaling to 8B pushes exact match to **64%**, with the largest gains on season (+16%) and Apparel category (+38%). Guided JSON decoding provides a production safety net but does not improve accuracy for well-trained models.
+The many-shot experiment reveals a clear scaling hierarchy: more examples in context matter more than prompt engineering. Hand-crafted rules with 5 examples (30% EM) lose to simply dumping 1000 raw examples (48% EM). But even 3500 examples in a 256K context (48% EM) cannot match fine-tuning on 25K examples (58-64% EM). The remaining gap comes from the difference between attending to examples in context vs encoding patterns into model weights via gradient descent.
 
 The 8B model was only partially trained (~2/3 epochs). A full training run with a tuned learning rate (1e-4) is expected to close the regressions on articleType and push exact match higher.
 
