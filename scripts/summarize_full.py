@@ -19,7 +19,12 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "src"))
 
 from article_tagging.evaluation.confidence import paired_bootstrap_diff, wilson_interval
-from article_tagging.evaluation.metrics import compute_metrics, exact_match, save_eval_result
+from article_tagging.evaluation.metrics import (
+    EvalResult,
+    compute_metrics,
+    exact_match,
+    save_eval_result,
+)
 
 ATTRS = [
     "gender",
@@ -51,7 +56,9 @@ def proportion(rate: float, total: int) -> dict:
     return {"value": rate, "ci95": [low, high], "correct": hits, "n": total}
 
 
-def summarise(config: dict, rows: dict[int, dict], args: argparse.Namespace) -> dict:
+def summarise(
+    config: dict, rows: dict[int, dict], args: argparse.Namespace
+) -> tuple[dict, EvalResult]:
     ordered = [rows[i] for i in sorted(rows)]
     preds = [r["prediction"] for r in ordered]
     truths = [r["ground_truth"] for r in ordered]
@@ -120,11 +127,24 @@ def main() -> None:
     parser.add_argument("--price-cached", type=float, help="USD per 1M cached input tokens")
     parser.add_argument("--gpu-hourly", type=float, help="USD per GPU hour for local runs")
     parser.add_argument("--output", type=Path, help="Write the Markdown tables here")
+    parser.add_argument(
+        "--common",
+        action="store_true",
+        help="Compare only the samples present in every run; per-run files are not written",
+    )
     args = parser.parse_args()
 
     loaded = {path: load_run(path) for path in args.runs}
     if args.baseline and args.baseline not in loaded:
         raise SystemExit("--baseline must be one of the runs")
+    if args.common:
+        shared = set.intersection(*(set(rows) for _, rows in loaded.values()))
+        if not shared:
+            raise SystemExit("the runs have no samples in common")
+        loaded = {
+            path: (config, {i: rows[i] for i in shared})
+            for path, (config, rows) in loaded.items()
+        }
     first_config, first_rows = next(iter(loaded.values()))
     for path, (config, rows) in loaded.items():
         if config["test_sha256"] != first_config["test_sha256"] or rows.keys() != first_rows.keys():
@@ -133,8 +153,9 @@ def main() -> None:
     summaries = {}
     for path, (config, rows) in loaded.items():
         summary, result = summarise(config, rows, args)
-        (path / "summary.json").write_text(json.dumps(summary, indent=2) + "\n")
-        save_eval_result(result, path / "eval_result.json")
+        if not args.common:
+            (path / "summary.json").write_text(json.dumps(summary, indent=2) + "\n")
+            save_eval_result(result, path / "eval_result.json")
         summaries[path] = summary
 
     names = [p.name for p in summaries]
