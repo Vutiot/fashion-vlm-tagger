@@ -1,0 +1,13 @@
+{
+  "backend": "hf",
+  "model": "Qwen/Qwen3-VL-2B-Instruct",
+  "provider": "local",
+  "adapter": null,
+  "prompt": "v0+",
+  "prompt_sha256": "39a941a2324592c94d09c9e1762c9ccb88027354150820acc1e4fd0985dc89be",
+  "image_mode": "384",
+  "test_sha256": "86d99af412e89da9acb78cb9aa55c3c13c95d126f3f35d4db7397e7d11749b15",
+  "samples": 3241,
+  "seed": null,
+  "device": "Quadro RTX 5000"
+}
