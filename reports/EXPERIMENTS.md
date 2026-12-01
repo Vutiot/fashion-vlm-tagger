@@ -39,12 +39,15 @@ mapping = ImportMapping(
 listings = import_csv(Path('data/raw/fashion/styles.csv'), mapping)
 for l in listings:
     if l.image_urls:
-        l.image_urls = [f'data/raw/fashion/images/{l.image_urls[0]}.jpg']
+        path = Path(f'data/raw/fashion/images/{l.image_urls[0]}.jpg')
+        # 5 listings have no image file. They must be dropped here: keeping them
+        # changes the seed-42 shuffle, so every split changes (see Run 9).
+        l.image_urls = [str(path)] if path.exists() else []
 export_jsonl(listings, Path('data/raw/fashion/listings.jsonl'))
 "
 
 # 4. Prepare dataset (clean, split, format)
-python -m article_tagging.cli.main prepare \
+article-tagging prepare \
   --config configs/dataset_fashion.yaml \
   --raw-data data/raw/fashion/listings.jsonl \
   --output-dir data/processed/fashion \
@@ -91,6 +94,14 @@ Results are saved to `reports/v0_baseline/` and `reports/v0_plus_prompt/`.
 | Train | 25,918 |
 | Val | 3,239 |
 | Test | 3,241 |
+
+**Split method**: random 80/10/10 (seed 42). The config asks for a split stratified by
+`masterCategory`, but `splitting.py` falls back to a random split because one
+category has a single row. Deduplication only removes rows with the same title
+*and* the same attributes, so 348 of the 3,241 test titles (10.7%, ignoring case)
+also appear in train. Run 9 reports scores with and without them.
+
+`sha256(test.jsonl)` = `86d99af412e89da9acb78cb9aa55c3c13c95d126f3f35d4db7397e7d11749b15`
 
 ### Attributes to extract (7)
 
@@ -261,7 +272,10 @@ To verify results are stable, V0+ was run with seeds 42, 123, and 7.
 | **Exact Match** | 4.0% | 4.0% | 0.0% | 2.7% | 2.3% |
 | **Avg per-attribute** | 62.9% | 64.9% | 63.4% | **63.7%** | **1.0%** |
 
-Results are stable: average per-attribute accuracy is 63.7% +/-1.0% across seeds. The noisiest attributes are `masterCategory` and `usage` (+/-7%), which are more context-dependent. 50 samples is sufficient for reliable comparison.
+Results are stable: average per-attribute accuracy is 63.7% +/-1.0% across seeds. The noisiest attributes are `masterCategory` and `usage` (+/-7%), which are more context-dependent. ~~50 samples is sufficient for reliable comparison.~~
+
+> **Correction (Run 9):** 50 samples is not enough to compare methods on exact match.
+> At 58%, the 95% interval is about 44% to 71%. Use the full-test results in Run 9.
 
 ---
 
@@ -377,6 +391,14 @@ Loss dropped 97% (3.01 → 0.08). Best eval loss at step 6400 (0.120). No overfi
 
 ### Run 4: V2 + Guided Decoding (vLLM `guided_json`)
 
+> **Correction (Run 9):** the two V0-prompt runs (with and without guided decoding)
+> did not use the product images. Text-only input reproduces all 50 saved
+> predictions of both runs; input with the image reproduces 40 of 50. Their 58% is
+> a text-only score. The V0+ prompt runs were not re-checked.
+> `evaluator.py` still drops the image for chat-format test data, and the client
+> adds a second `Title:` prefix. Neither is fixed yet, so do not use
+> `article-tagging evaluate` on chat-format data to compare models.
+
 **Date**: 2026-03-26
 **Samples**: 50 (same seed=42)
 **Decoding**: Greedy (temperature=0) via vLLM OpenAI-compatible API
@@ -441,6 +463,18 @@ For this dataset and model, **guided JSON decoding provides no improvement** ove
 
 ### Run 5: V3 — Qwen3-VL-8B (Dense 8B VLM)
 
+> **Correction (Run 9): these results cannot be compared with V2.**
+> - **Different split:** the Kaggle notebook kept the 5 listings without an image
+>   file, which changed the whole split. Repeating its steps reproduces all 50 saved
+>   ground-truth rows, so this run was scored on different examples from V2. Of V2's
+>   3,241 test products, 2,020 are in this run's training set. This checkpoint must
+>   not be scored on V2's test set.
+> - **Not interrupted:** training ended through early stopping (patience 3) at step
+>   6,600. The best checkpoint is step 6,000. The comments below about an unfinished
+>   run are wrong.
+>
+> The 8B model is being trained again from scratch on V2's split (see Run 9).
+
 **Date**: 2026-03-29
 **Samples**: 50 (same seed=42)
 **Hardware**: Kaggle (NVIDIA T4, 16 GB VRAM)
@@ -460,7 +494,7 @@ A 4x larger dense model (8B vs 2B) should improve on the hardest attributes (sea
 | LoRA rank | 16 | 16 |
 | LoRA alpha | 32 | 32 |
 | Target modules | q,k,v,o,gate,up,down_proj | q,k,v,o,gate,up,down_proj |
-| Epochs | 3 | ~2 (interrupted at step 6600/9720) |
+| Epochs | 3 (early stopping at step 7000) | ~2 (early stopping at step 6600/9720) |
 | Batch size | 1 (effective: 8) | 1 (effective: 8) |
 | Learning rate | 2e-4 | 2e-4 |
 | Warmup steps | 50 | 50 |
@@ -486,7 +520,7 @@ Step     Loss     Eval Loss    LR
 6600     0.075    0.121         6.2e-5
 ```
 
-Loss dropped 97% (2.87 → 0.075). Best eval loss at step 6000 (0.118). Training interrupted at ~2 epochs (step 6600 of 9720). Eval loss plateaued from step 4000 onwards, suggesting the model had largely converged.
+Loss dropped 97% (2.87 → 0.075). Best eval loss at step 6000 (0.118). Early stopping ended training at ~2 epochs (step 6600 of 9720). Eval loss plateaued from step 4000 onwards, suggesting the model had largely converged.
 
 #### Results
 
@@ -773,7 +807,124 @@ Even with 3500 training examples showing the correct season for each product typ
 
 ---
 
+### Run 9: Full Test Set with Confidence Intervals
+
+**Date**: 2026-12-01
+**Samples**: all 3,241 test examples, except many-shot (500 of them, random, seed 42)
+**Hardware (local models)**: Quadro RTX 5000 (16 GB), FP16, Hugging Face `generate`, one request at a time
+**API**: `mistral-small-2603` on Mistral's API, temperature 0. NVIDIA Build, used in Runs 7 and 8, retired this model on 2026-07-27.
+
+Brackets are 95% Wilson intervals. Differences use a paired bootstrap on the same
+examples. Every prediction, latency and token count is saved in
+`reports/full_*/predictions.jsonl`.
+
+#### Fine-tuned 2B vs Mistral Small 4 prompting
+
+| 3,241 examples | V0+ (Qwen 2B) | Mistral Small 4, combined prompt | **V2 (QLoRA 2B)** |
+|---|---:|---:|---:|
+| **Exact match** | 1.9% [1.4, 2.4] | 38.5% [36.8, 40.2] | **64.2% [62.6, 65.9]** |
+| Exact match, 2,893 examples with titles not in train | 1.9% [1.5, 2.5] | 40.1% [38.4, 41.9] | **67.1% [65.3, 68.7]** |
+| articleType | 10.1% | 88.2% | 95.9% |
+| season | 37.3% | 61.8% | 79.1% |
+| Invalid JSON | 0 | 0 | 0 |
+| Latency p50 / p95 | 2.08 / 2.31 s | 0.56 / 0.89 s | 1.55 / 1.64 s |
+| API cost per 1,000 examples | n/a | $0.28 | n/a |
+
+V2 beats the combined prompt by **25.8 points** [23.8, 27.7]. Removing the 348 test
+titles that also appear in train does not close the gap: it is 26.9 points [24.9, 29.0].
+
+| Same 500 examples | Mistral, combined | Mistral, many-shot (1,000) | **V2 (QLoRA 2B)** |
+|---|---:|---:|---:|
+| **Exact match** | 38.4% [34.2, 42.7] | 46.4% [42.1, 50.8] | **63.0% [58.7, 67.1]** |
+| Latency p50 / p95 | 0.56 / 0.87 s | 0.84 / 2.79 s | 1.55 / 1.63 s |
+| API cost per 1,000 examples | $0.28 | $10.03 | n/a |
+
+Many-shot beats the combined prompt by 8.0 points [4.4, 11.8] and costs about 36
+times as much without a cache discount. V2 beats many-shot by **16.6 points**
+[11.4, 21.8].
+
+Full tables with every attribute and category:
+[all 3,241](full_comparison.md),
+[titles not in train](full_comparison_unseen_titles.md),
+[500 shared](full_comparison_500.md).
+Free Items (8 examples) and Sporting Goods (3) are too small to interpret.
+
+#### Does V2 use the image?
+
+Almost all images are 60x80 px. Same 3,241 examples and model, with and without the image:
+
+| | Without image | With image |
+|---|---:|---:|
+| **Exact match** | 56.4% [54.7, 58.1] | 64.2% [62.6, 65.9] |
+| baseColour | 87.1% | 90.9% |
+| articleType | 92.9% | 95.9% |
+| Exact match, Personal Care (n=179) | 27.9% | 58.1% |
+
+The image adds **7.9 points** [6.4, 9.3]. Most of the score comes from the title, but
+the image still helps. V2 was trained with images, so 56.4% is not the score of a
+model trained on text only.
+
+V2 uses images at their original size, as in training. This was chosen on 300
+validation examples, not on test: 64.7% at original size and 65.7% at 384x384
+(+1.0 point [-0.7, +2.7], so no clear difference). V0+ keeps the 384x384 resize from
+Run 2. Because the two models get different inputs, the gap between V0+ and V2 is
+not the effect of fine-tuning alone.
+
+#### Cost and latency: what can be compared
+
+- **API cost** uses $0.15 (input) and $0.60 (output) per million tokens, with no
+  cache discount. 96% (combined) and 93% (many-shot) of input tokens were served
+  from cache, so the real bill may be lower. Both runs cost $5.92 in total at these
+  prices.
+- **API latency** covers the successful call only, without retry waits. It benefits
+  from the warm cache and depends on the network and on Mistral's load.
+- **Local latency** is for this GPU without batching, vLLM or quantization, so it is
+  not what a production server would give. No cost is reported for V0+ and V2
+  because it depends on the GPU price and on how busy the GPU is.
+
+In this setup, V2 is the most accurate, while the combined prompt on the API has the
+lowest latency. This run does not show which option is cheaper.
+
+#### V3 (Qwen3-VL-8B): training in progress
+
+The 8B model is being trained from scratch on V2's split. It uses the same LoRA
+settings and learning rate (2e-4) as V2, and early stopping with patience 3.
+Validation runs on 500 validation examples (seed 42) every 200 steps, while V2 used
+all 3,239. There is no valid V3 result until it is scored on the 3,241 test examples.
+
+#### Reproducing
+
+```bash
+python scripts/eval_full.py hf --prompt v0+ --image-mode 384 --samples 0 \
+  --output-dir reports/full_v0_plus
+python scripts/eval_full.py hf --prompt record --image-mode native --samples 0 \
+  --adapter models/fashion-qwen3vl-2b/adapter --output-dir reports/full_v2_native
+python scripts/eval_full.py hf --prompt record --image-mode none --samples 0 \
+  --adapter models/fashion-qwen3vl-2b/adapter --output-dir reports/full_v2_none
+
+# Needs MISTRAL_API_KEY in the environment. Paid calls.
+python scripts/eval_full.py api --provider mistral --prompt combined --samples 0 \
+  --rpm 60 --output-dir reports/full_mistral_combined
+python scripts/eval_full.py api --provider mistral --prompt manyshot-1000 \
+  --samples 500 --seed 42 --output-dir reports/full_mistral_manyshot1000_500
+
+python scripts/summarize_full.py reports/full_v0_plus reports/full_mistral_combined \
+  reports/full_v2_native --baseline reports/full_mistral_combined \
+  --price-in 0.15 --price-out 0.60 --output reports/full_comparison.md
+```
+
+Evaluations save each row as they go, so re-running a command resumes it. Add
+`--unseen-titles` to drop the titles that also appear in train, or `--common` to
+compare runs on the examples they share.
+
+---
+
 ## Summary
+
+> **Use Run 9 for conclusions.** The table and text below are the original 50-example
+> results, kept for history. They are too small to rank methods. The V2 and V3 rows
+> cannot be compared (see the Run 5 correction), and the V2+Guided row is a text-only
+> score (see the Run 4 correction).
 
 | Run | Method | Exact Match | Avg Per-Attr | Engineering effort |
 |-----|--------|-------------|-------------|-------------------|
@@ -788,7 +939,7 @@ Even with 3500 training examples showing the correct season for each product typ
 
 The many-shot experiment reveals a clear scaling hierarchy: more examples in context matter more than prompt engineering. Hand-crafted rules with 5 examples (30% EM) lose to simply dumping 1000 raw examples (48% EM). But even 3500 examples in a 256K context (48% EM) cannot match fine-tuning on 25K examples (58-64% EM). The remaining gap comes from the difference between attending to examples in context vs encoding patterns into model weights via gradient descent.
 
-The 8B model was only partially trained (~2/3 epochs). A full training run with a tuned learning rate (1e-4) is expected to close the regressions on articleType and push exact match higher.
+~~The 8B model was only partially trained (~2/3 epochs). A full training run with a tuned learning rate (1e-4) is expected to close the regressions on articleType and push exact match higher.~~ It ended through early stopping, on a different split (see the Run 5 correction).
 
 ---
 

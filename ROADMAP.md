@@ -443,6 +443,8 @@ graph TD
 - **Generic `load_config(path, model_cls)`**: Single function for all config types using `yaml.safe_load` + `model_validate`. Supports both per-concern YAMLs and unified `PipelineConfig`
 - **Python >=3.11**: Minimum version for `StrEnum`, better error messages; compatible with unsloth/vllm requirements
 - **`data/` and `models/` not tracked in git**: Gitignored; created at runtime by CLI commands rather than `.gitkeep` hack
+- **Model comparisons use the full test set**: `scripts/eval_full.py` saves every prediction, latency and token count, and can resume. `scripts/summarize_full.py` recomputes metrics with 95% Wilson intervals and paired bootstrap differences, and refuses incomplete runs. 50-example results are too noisy to rank models
+- **Data split**: V2's split is random (seed 42), because stratification falls back when a category has a single row. Listings without an image file must be dropped before `prepare`, otherwise every split changes. Check the `test.jsonl` SHA-256 in `reports/EXPERIMENTS.md` before comparing models
 
 ## Done
 
