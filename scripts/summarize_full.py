@@ -11,6 +11,7 @@ Usage:
 from __future__ import annotations
 
 import argparse
+import hashlib
 import json
 import statistics
 import sys
@@ -48,6 +49,25 @@ def load_run(path: Path) -> tuple[dict, dict[int, dict]]:
     if len(rows) != config["samples"]:
         raise SystemExit(f"{path}: {len(rows)} of {config['samples']} samples done")
     return config, rows
+
+
+def record_title(record: dict) -> str:
+    """Title as compared for train/test overlap (case and spacing ignored)."""
+    content = record["messages"][1]["content"]
+    if not isinstance(content, str):
+        content = next(b["text"] for b in content if b["type"] == "text")
+    return " ".join(content.lower().split())
+
+
+def unseen_title_indices(test_path: Path, train_path: Path) -> set[int]:
+    """Positions of test rows whose title does not appear in the training set."""
+
+    def titles(path: Path) -> list[str]:
+        with path.open(encoding="utf-8") as fh:
+            return [record_title(json.loads(line)) for line in fh if line.strip()]
+
+    seen = set(titles(train_path))
+    return {i for i, title in enumerate(titles(test_path)) if title not in seen}
 
 
 def proportion(rate: float, total: int) -> dict:
@@ -132,6 +152,14 @@ def main() -> None:
         action="store_true",
         help="Compare only the samples present in every run; per-run files are not written",
     )
+    parser.add_argument(
+        "--unseen-titles",
+        action="store_true",
+        help="Drop test rows whose title is also in train; per-run files are not written",
+    )
+    data = Path("data/processed/fashion")
+    parser.add_argument("--test-data", type=Path, default=data / "test.jsonl")
+    parser.add_argument("--train-data", type=Path, default=data / "train.jsonl")
     args = parser.parse_args()
 
     loaded = {path: load_run(path) for path in args.runs}
@@ -145,7 +173,18 @@ def main() -> None:
             path: (config, {i: rows[i] for i in shared})
             for path, (config, rows) in loaded.items()
         }
+    if args.unseen_titles:
+        test_hash = hashlib.sha256(args.test_data.read_bytes()).hexdigest()
+        if any(config["test_sha256"] != test_hash for config, _ in loaded.values()):
+            raise SystemExit(f"the runs were not evaluated on {args.test_data}")
+        keep = unseen_title_indices(args.test_data, args.train_data)
+        loaded = {
+            path: (config, {i: row for i, row in rows.items() if i in keep})
+            for path, (config, rows) in loaded.items()
+        }
     first_config, first_rows = next(iter(loaded.values()))
+    if not first_rows:
+        raise SystemExit("no samples left to summarise")
     for path, (config, rows) in loaded.items():
         if config["test_sha256"] != first_config["test_sha256"] or rows.keys() != first_rows.keys():
             raise SystemExit(f"{path} was evaluated on different samples")
@@ -153,7 +192,7 @@ def main() -> None:
     summaries = {}
     for path, (config, rows) in loaded.items():
         summary, result = summarise(config, rows, args)
-        if not args.common:
+        if not (args.common or args.unseen_titles):
             (path / "summary.json").write_text(json.dumps(summary, indent=2) + "\n")
             save_eval_result(result, path / "eval_result.json")
         summaries[path] = summary
@@ -161,8 +200,9 @@ def main() -> None:
     names = [p.name for p in summaries]
     values = list(summaries.values())
     n = len(first_rows)
+    scope = " whose titles are not in train" if args.unseen_titles else ""
     lines = [
-        f"All runs use the same {n:,} test examples. Brackets are 95% Wilson intervals.",
+        f"All runs use the same {n:,} test examples{scope}. Brackets are 95% Wilson intervals.",
         "",
         "| Metric | " + " | ".join(names) + " |",
         "|---|" + "---:|" * len(names),
