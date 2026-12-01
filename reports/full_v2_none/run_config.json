@@ -1,0 +1,13 @@
+{
+  "backend": "hf",
+  "model": "Qwen/Qwen3-VL-2B-Instruct",
+  "provider": "local",
+  "adapter": "models/fashion-qwen3vl-2b/adapter",
+  "prompt": "record",
+  "prompt_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "image_mode": "none",
+  "test_sha256": "86d99af412e89da9acb78cb9aa55c3c13c95d126f3f35d4db7397e7d11749b15",
+  "samples": 3241,
+  "seed": null,
+  "device": "Quadro RTX 5000"
+}

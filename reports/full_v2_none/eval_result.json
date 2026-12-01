@@ -1,0 +1,22 @@
+{
+  "exact_match": 0.5637149028077754,
+  "per_attribute": {
+    "gender": 0.9932119716136995,
+    "masterCategory": 0.9932119716136995,
+    "subCategory": 0.9743906201789572,
+    "articleType": 0.9293427954335082,
+    "baseColour": 0.8713360074051218,
+    "season": 0.7716754088244369,
+    "usage": 0.9132983647022523
+  },
+  "category_breakdown": {
+    "Accessories": 0.6191780821917808,
+    "Apparel": 0.5935363579863269,
+    "Footwear": 0.5154494382022472,
+    "Free Items": 0.0,
+    "Personal Care": 0.27932960893854747,
+    "Sporting Goods": 1.0
+  },
+  "total_samples": 3241,
+  "timestamp": "2026-12-01T13:15:34.717194+00:00"
+}
