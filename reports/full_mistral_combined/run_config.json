@@ -1,0 +1,12 @@
+{
+  "backend": "api",
+  "model": "mistral-small-2603",
+  "provider": "mistral",
+  "adapter": null,
+  "prompt": "combined",
+  "prompt_sha256": "4f6d69b54cacda6b8ceb4cc2ddb69f40e8063aca37514a9d68b74cd7c5f4bee2",
+  "image_mode": "native",
+  "test_sha256": "86d99af412e89da9acb78cb9aa55c3c13c95d126f3f35d4db7397e7d11749b15",
+  "samples": 3241,
+  "seed": null
+}
