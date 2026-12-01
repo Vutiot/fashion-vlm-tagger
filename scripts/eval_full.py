@@ -14,6 +14,13 @@ Usage:
         --adapter models/fashion-qwen3vl-2b/adapter \
         --samples 0 --output-dir reports/full_v2
 
+    # V3: 8B adapter, on the pre-quantized 4-bit base it was trained on. FP16 does
+    # not fit in 16 GB. Needs bitsandbytes (training environment).
+    python scripts/eval_full.py hf --prompt record --image-mode native --load-in-4bit \
+        --base-model unsloth/qwen3-vl-8b-instruct-unsloth-bnb-4bit \
+        --adapter models/fashion-qwen3vl-8b/adapter \
+        --samples 0 --output-dir reports/full_v3_8b
+
     # Mistral Small 4 (MISTRAL_API_KEY or NVIDIA_API_KEY in the environment)
     python scripts/eval_full.py api --provider mistral --prompt combined \
         --samples 0 --output-dir reports/full_mistral_combined
@@ -97,14 +104,26 @@ def make_hf(args: argparse.Namespace):
     import torch
     from transformers import AutoModelForImageTextToText, AutoProcessor
 
-    processor = AutoProcessor.from_pretrained(BASE_MODEL)
-    model = AutoModelForImageTextToText.from_pretrained(
-        BASE_MODEL, dtype=torch.float16, device_map={"": 0}
-    )
+    load_args: dict = {"dtype": torch.float16, "device_map": {"": 0}}
+    if args.load_in_4bit:
+        from transformers import BitsAndBytesConfig
+
+        # Transformers ignores this for a pre-quantized base, which keeps its own config.
+        load_args["quantization_config"] = BitsAndBytesConfig(
+            load_in_4bit=True,
+            bnb_4bit_quant_type="nf4",
+            bnb_4bit_use_double_quant=True,
+            bnb_4bit_compute_dtype=torch.float16,
+        )
+    processor = AutoProcessor.from_pretrained(args.base_model)
+    model = AutoModelForImageTextToText.from_pretrained(args.base_model, **load_args)
     if args.adapter:
         from peft import PeftModel
 
-        model = PeftModel.from_pretrained(model, args.adapter).merge_and_unload()
+        model = PeftModel.from_pretrained(model, args.adapter)
+        if not args.load_in_4bit:
+            # Merging into 4-bit weights would round the adapter, so keep it separate.
+            model = model.merge_and_unload()
     model.eval()
 
     def predict(system: str, text: str, image_path: Path | None) -> dict:
@@ -209,6 +228,10 @@ def main() -> None:
     )
     parser.add_argument("--output-dir", type=Path, required=True)
     parser.add_argument("--adapter", type=Path)
+    parser.add_argument("--base-model", default=BASE_MODEL, help="Base model for hf runs")
+    parser.add_argument(
+        "--load-in-4bit", action="store_true", help="Load the base model in 4-bit (NF4)"
+    )
     parser.add_argument("--image-mode", choices=["native", "384", "none"], default="native")
     parser.add_argument("--provider", choices=list(PROVIDERS), default="mistral")
     parser.add_argument("--rpm", type=float, default=30, help="API requests per minute")
@@ -241,7 +264,7 @@ def main() -> None:
     prompt = build_prompt(args)
     config = {
         "backend": args.backend,
-        "model": BASE_MODEL if args.backend == "hf" else PROVIDERS[args.provider][2],
+        "model": args.base_model if args.backend == "hf" else PROVIDERS[args.provider][2],
         "provider": args.provider if args.backend == "api" else "local",
         "adapter": str(args.adapter) if args.adapter else None,
         "prompt": args.prompt,
@@ -251,6 +274,8 @@ def main() -> None:
         "samples": len(records),
         "seed": args.seed if args.samples > 0 else None,
     }
+    if args.load_in_4bit:
+        config["load_in_4bit"] = True
     if args.backend == "hf":
         import torch
 
