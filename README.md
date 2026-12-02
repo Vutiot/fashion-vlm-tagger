@@ -1,6 +1,8 @@
-# ArticleTagging
+# fashion-vlm-tagger
 
-[![CI](https://github.com/Vutiot/ArticleTagging/actions/workflows/ci.yml/badge.svg)](https://github.com/Vutiot/ArticleTagging/actions/workflows/ci.yml)
+[![CI](https://github.com/Vutiot/fashion-vlm-tagger/actions/workflows/ci.yml/badge.svg)](https://github.com/Vutiot/fashion-vlm-tagger/actions/workflows/ci.yml)
+
+The Python package is `article_tagging` (CLI `article-tagging`).
 
 A reusable pipeline to fine-tune a small vision-language model (VLM) that extracts
 structured attributes from product listings (title + image). It covers every step:
