@@ -1,0 +1,167 @@
+{
+  "config": {
+    "backend": "hf",
+    "model": "unsloth/qwen3-vl-8b-instruct-unsloth-bnb-4bit",
+    "provider": "local",
+    "adapter": "models/fashion-qwen3vl-8b/adapter",
+    "prompt": "record",
+    "prompt_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "image_mode": "native",
+    "test_sha256": "86d99af412e89da9acb78cb9aa55c3c13c95d126f3f35d4db7397e7d11749b15",
+    "samples": 3241,
+    "seed": null,
+    "load_in_4bit": true,
+    "device": "Quadro RTX 5000"
+  },
+  "exact_match": {
+    "value": 0.6818883060783709,
+    "ci95": [
+      0.6656465371773326,
+      0.6976994120662081
+    ],
+    "correct": 2210,
+    "n": 3241
+  },
+  "per_attribute": {
+    "gender": {
+      "value": 0.9975316260413453,
+      "ci95": [
+        0.9951365292868128,
+        0.9987487008322866
+      ],
+      "correct": 3233,
+      "n": 3241
+    },
+    "masterCategory": {
+      "value": 0.9978401727861771,
+      "ci95": [
+        0.9955482135738,
+        0.9989533794787068
+      ],
+      "correct": 3234,
+      "n": 3241
+    },
+    "subCategory": {
+      "value": 0.9919777846343721,
+      "ci95": [
+        0.9882712049098271,
+        0.9945194924079429
+      ],
+      "correct": 3215,
+      "n": 3241
+    },
+    "articleType": {
+      "value": 0.966676951558161,
+      "ci95": [
+        0.9599244135523226,
+        0.9723245232260576
+      ],
+      "correct": 3133,
+      "n": 3241
+    },
+    "baseColour": {
+      "value": 0.9129898179574205,
+      "ci95": [
+        0.90279086243277,
+        0.9222109239327584
+      ],
+      "correct": 2959,
+      "n": 3241
+    },
+    "season": {
+      "value": 0.8210428879975317,
+      "ci95": [
+        0.8074684354807967,
+        0.8338571967293883
+      ],
+      "correct": 2661,
+      "n": 3241
+    },
+    "usage": {
+      "value": 0.9426103054612773,
+      "ci95": [
+        0.9340665170012261,
+        0.9501061109713929
+      ],
+      "correct": 3055,
+      "n": 3241
+    }
+  },
+  "mean_attribute_accuracy": 0.947238506633755,
+  "per_category_exact_match": {
+    "Accessories": {
+      "value": 0.6986301369863014,
+      "ci95": [
+        0.6643754252403233,
+        0.730805300125124
+      ],
+      "correct": 510,
+      "n": 730
+    },
+    "Apparel": {
+      "value": 0.714108141702921,
+      "ci95": [
+        0.6915409361954599,
+        0.7356554235160491
+      ],
+      "correct": 1149,
+      "n": 1609
+    },
+    "Footwear": {
+      "value": 0.6207865168539326,
+      "ci95": [
+        0.5845895376201484,
+        0.6556871296231259
+      ],
+      "correct": 442,
+      "n": 712
+    },
+    "Free Items": {
+      "value": 0.125,
+      "ci95": [
+        0.02241749145005667,
+        0.4708881822128535
+      ],
+      "correct": 1,
+      "n": 8
+    },
+    "Personal Care": {
+      "value": 0.5921787709497207,
+      "ci95": [
+        0.5189842940127406,
+        0.6614999364940938
+      ],
+      "correct": 106,
+      "n": 179
+    },
+    "Sporting Goods": {
+      "value": 0.6666666666666666,
+      "ci95": [
+        0.2076596008020477,
+        0.9385080552796037
+      ],
+      "correct": 2,
+      "n": 3
+    }
+  },
+  "parse_errors": 0,
+  "latency_s": {
+    "mean": 7.050323106009562,
+    "p50": 7.028815158002544,
+    "p95": 7.398459759002435,
+    "total": 22850.09718657699
+  },
+  "tokens": {
+    "input": 437384,
+    "output": 167964,
+    "cached_input": 0
+  },
+  "cost_usd": null,
+  "cost_usd_per_1000": null,
+  "prices": {
+    "input_per_m": null,
+    "cached_per_m": null,
+    "output_per_m": null,
+    "gpu_hourly": null
+  }
+}

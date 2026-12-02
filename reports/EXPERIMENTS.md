@@ -885,12 +885,44 @@ not the effect of fine-tuning alone.
 In this setup, V2 is the most accurate, while the combined prompt on the API has the
 lowest latency. This run does not show which option is cheaper.
 
-#### V3 (Qwen3-VL-8B): training in progress
+#### V3 (QLoRA 8B) vs V2 (QLoRA 2B)
 
-The 8B model is being trained from scratch on V2's split. It uses the same LoRA
-settings and learning rate (2e-4) as V2, and early stopping with patience 3.
-Validation runs on 500 validation examples (seed 42) every 200 steps, while V2 used
-all 3,239. There is no valid V3 result until it is scored on the 3,241 test examples.
+V3 is Qwen3-VL-8B trained from scratch on V2's split, with the same LoRA settings and
+learning rate (2e-4) as V2 and early stopping with patience 3. Validation ran on 500
+validation examples (seed 42) every 200 steps, while V2 used all 3,239.
+
+- Early stopping ended training at step 6,800 of 9,720 (about 2.1 epochs, 11.3 h on
+  the Quadro RTX 5000). The best validation loss, 0.1116, was at step 6,200, and the
+  saved adapter is identical to that checkpoint.
+- V3 is scored on the same 3,241 test examples with the same prompt and original-size
+  images as V2.
+
+| 3,241 examples | V2 (QLoRA 2B) | **V3 (QLoRA 8B)** |
+|---|---:|---:|
+| **Exact match** | 64.2% [62.6, 65.9] | **68.2% [66.6, 69.8]** |
+| Exact match, 2,893 examples with titles not in train | 67.1% [65.3, 68.7] | **71.6% [70.0, 73.2]** |
+| articleType | 95.9% | 96.7% |
+| baseColour | 90.9% | 91.3% |
+| season | 79.1% | 82.1% |
+| usage | 93.3% | 94.3% |
+| Exact match, Apparel (n=1609) | 66.7% | 71.4% |
+| Exact match, Footwear (n=712) | 56.6% | 62.1% |
+| Exact match, Accessories (n=730) | 68.4% | 69.9% |
+| Exact match, Personal Care (n=179) | 58.1% | 59.2% |
+| Invalid JSON | 0 | 0 |
+| Latency p50 / p95 | 1.55 / 1.64 s | 7.03 / 7.40 s |
+
+V3 beats V2 by **3.9 points** [2.6, 5.2] (paired bootstrap), and by 4.6 points
+[3.1, 6.0] without the titles also in train. It beats the Mistral combined prompt by
+29.7 points. Most of the gain is on season and on Apparel and Footwear.
+
+The latency gap is not only model size. V2 runs merged in FP16, while V3 runs with its
+adapter on top of a 4-bit bitsandbytes base, which dequantizes weights at every step.
+Both run one example at a time, without batching or vLLM. On this GPU, V3 is about 4.5
+times slower for 4 points of exact match.
+
+Full tables: [V2 vs V3](full_comparison_v2_v3.md). V3 is also in
+[all 3,241](full_comparison.md) and [titles not in train](full_comparison_unseen_titles.md).
 
 #### Reproducing
 
@@ -901,6 +933,10 @@ python scripts/eval_full.py hf --prompt record --image-mode native --samples 0 \
   --adapter models/fashion-qwen3vl-2b/adapter --output-dir reports/full_v2_native
 python scripts/eval_full.py hf --prompt record --image-mode none --samples 0 \
   --adapter models/fashion-qwen3vl-2b/adapter --output-dir reports/full_v2_none
+# V3 needs the training environment (Unsloth): .venv-train
+python scripts/eval_full.py hf --prompt record --image-mode native --samples 0 \
+  --load-in-4bit --base-model unsloth/qwen3-vl-8b-instruct-unsloth-bnb-4bit \
+  --adapter models/fashion-qwen3vl-8b/adapter --output-dir reports/full_v3_8b
 
 # Needs MISTRAL_API_KEY in the environment. Paid calls.
 python scripts/eval_full.py api --provider mistral --prompt combined --samples 0 \
@@ -909,7 +945,7 @@ python scripts/eval_full.py api --provider mistral --prompt manyshot-1000 \
   --samples 500 --seed 42 --output-dir reports/full_mistral_manyshot1000_500
 
 python scripts/summarize_full.py reports/full_v0_plus reports/full_mistral_combined \
-  reports/full_v2_native --baseline reports/full_mistral_combined \
+  reports/full_v2_native reports/full_v3_8b --baseline reports/full_mistral_combined \
   --price-in 0.15 --price-out 0.60 --output reports/full_comparison.md
 ```
 
@@ -922,7 +958,8 @@ compare runs on the examples they share.
 ## Summary
 
 > **Use Run 9 for conclusions.** The table and text below are the original 50-example
-> results, kept for history. They are too small to rank methods. The V2 and V3 rows
+> results, kept for history. They are too small to rank methods. On the full test set,
+> V3 (8B) reaches 68.2% and V2 (2B) 64.2%. The V2 and V3 rows below
 > cannot be compared (see the Run 5 correction), and the V2+Guided row is a text-only
 > score (see the Run 4 correction).
 
