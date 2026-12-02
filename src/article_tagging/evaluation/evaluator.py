@@ -6,10 +6,9 @@ and displays results as a formatted table.
 
 from __future__ import annotations
 
-import asyncio
 import json
 import logging
-from pathlib import Path
+import re
 from typing import TYPE_CHECKING
 
 from rich.console import Console
@@ -26,6 +25,19 @@ if TYPE_CHECKING:
 
 logger = logging.getLogger(__name__)
 console = Console()
+
+_TITLE_WRAPPER = re.compile(r'^Title:\s*"(.*)"$', re.DOTALL)
+
+
+def unwrap_title(text: str) -> str:
+    """Return the bare title from a formatted user message.
+
+    Chat-format records store the user text as ``Title: "..."``. The inference
+    client adds that wrapper again, so it must be removed here, otherwise the
+    model receives ``Title: "Title: "...""``.
+    """
+    match = _TITLE_WRAPPER.match(text.strip())
+    return match.group(1) if match else text
 
 
 async def run_evaluation(config: EvalConfig) -> EvalResult:
@@ -84,7 +96,7 @@ async def run_evaluation(config: EvalConfig) -> EvalResult:
                     if block.get("type") == "text":
                         title = block["text"]
                         break
-            test_inputs.append({"title": title, "image_urls": []})
+            test_inputs.append({"title": unwrap_title(title), "image_urls": []})
             ground_truth.append(gt)
         else:
             # Raw format

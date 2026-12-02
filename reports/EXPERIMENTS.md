@@ -4,7 +4,7 @@
 
 **ArticleTagging** — Fine-tuning Qwen3-VL-2B for structured attribute extraction from fashion product listings (title + image).
 
-Inspired by [How 1 hour of fine-tuning beat 3 weeks of RAG engineering](https://medium.com/leboncoin-tech) (leboncoin tech, Mar 2026).
+Inspired by [How 1 hour of fine-tuning beat 3 weeks of RAG engineering](https://medium.com/leboncoin-tech-blog/how-1-hour-of-fine-tuning-beat-3-weeks-of-rag-engineering-084dbecee49c) (leboncoin tech, Mar 2026).
 
 ## Reproducing Results
 

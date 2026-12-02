@@ -393,13 +393,13 @@ graph TD
 
 ##### 🔴 E7-F1-T1: Write comprehensive README.md
 - blocked_by: [E5-F1-T4, E6-F1-T4]
-- status: pending
+- status: done
 - effort: M
 - agent_hint: Cover: project overview (link to leboncoin article), quick start (install, scrape, prepare, train, serve, evaluate), adding a new site (just add YAML), config reference, architecture diagram (Scrape -> Prepare -> Train -> Serve -> Evaluate), hardware requirements (8GB VRAM GPU, Qwen3-VL-2B). Emphasize ~200 examples per category as starting point.
 
 ##### E7-F1-T2: Write end-to-end tutorial
 - blocked_by: [E7-F1-T1]
-- status: pending
+- status: ready
 - effort: M
 - agent_hint: `docs/tutorial.md`. Step-by-step with books.toscrape.com (safe scraping sandbox) or a CSV import. Show every pipeline stage with actual commands and expected output. Makes the project accessible to newcomers.
 
@@ -407,13 +407,13 @@ graph TD
 
 ##### ⚡ parallel group: D — E7-F2-T1: Write unit tests for core modules
 - blocked_by: [E3-F2-T3, E5-F1-T2, E6-F1-T1]
-- status: ready
+- status: done
 - effort: M
 - agent_hint: `tests/test_config.py`, `tests/test_cleaning.py`, `tests/test_formatter.py`, `tests/test_schema_generator.py`, `tests/test_metrics.py`. Small inline fixtures, no large files. Focus on data transformations — most error-prone. Mock external deps.
 
 ##### E7-F2-T2: Write integration test for full pipeline
 - blocked_by: [E7-F2-T1]
-- status: pending
+- status: ready
 - effort: M
 - agent_hint: `tests/test_integration.py`. Tiny synthetic dataset (10 samples). Real cleaning + formatting, mocked training + inference. Verify chat format structure, evaluation metrics computation. Catches integration issues between modules.
 
@@ -445,6 +445,10 @@ graph TD
 - **`data/` and `models/` not tracked in git**: Gitignored; created at runtime by CLI commands rather than `.gitkeep` hack
 - **Model comparisons use the full test set**: `scripts/eval_full.py` saves every prediction, latency and token count, and can resume. `scripts/summarize_full.py` recomputes metrics with 95% Wilson intervals and paired bootstrap differences, and refuses incomplete runs. 50-example results are too noisy to rank models
 - **Data split**: V2's split is random (seed 42), because stratification falls back when a category has a single row. Listings without an image file must be dropped before `prepare`, otherwise every split changes. Check the `test.jsonl` SHA-256 in `reports/EXPERIMENTS.md` before comparing models
+- **README leads with measured results**: the results table uses only Run 9 full-test numbers (3,241 examples, Wilson intervals). 50-example results stay in `reports/EXPERIMENTS.md` for history
+- **CI runs tests, not a full lint**: GitHub Actions installs `.[dev]` on Python 3.11 and 3.12, runs `ruff check tests` and `pytest`. `src/` still has ruff errors from before, so linting it would fail every build; tests need no GPU or heavy dependency
+- **Evaluator unwraps titles**: chat-format test records already hold `Title: "..."`, and the inference client adds the wrapper again. `evaluator.unwrap_title` strips it so the model sees the same prompt as in training
+- **No copied third-party content**: the leboncoin article is linked, not stored in the repo
 
 ## Done
 
@@ -478,3 +482,5 @@ graph TD
 - E6-F1-T2: Implement batch evaluation pipeline
 - E6-F1-T3: Implement comparison report generator
 - E6-F1-T4: Implement the evaluate CLI command
+- E7-F1-T1: Write comprehensive README.md
+- E7-F2-T1: Write unit tests for core modules
